@@ -1,0 +1,723 @@
+{
+  "nav": {
+    "about": "About",
+    "work": "Work",
+    "getCV": "Get CV",
+    "contact": "Contact",
+    "cycleTheme": "Cycle Theme",
+    "readMoreAboutMe": "Read more about me",
+    "newTab": " (opens in a new tab)",
+    "toggleMenu": "Toggle menu",
+    "socialLinks": "Social links"
+  },
+  "hero": {
+    "availability": "Open to Opportunities",
+    "description": "CS + Design Undergrad. <br/> Building at the Intersection of <br/> Tech, Design & Business. <br/> Based in Mumbai, India.",
+    "firstName": "Vishwa",
+    "lastName": "Sahay",
+    "map": {
+      "word": "India",
+      "label": "India – Mumbai location on map",
+      "loading": "Loading Map...",
+      "lat": 19.076,
+      "lng": 72.8777
+    }
+  },
+  "projects": {
+    "title": "Selected Work",
+    "swipeHint": "Swipe to explore",
+    "viewAll": "View All Work",
+    "hide": "Hide Work",
+    "repo": "Repo",
+    "live": "Visit Site",
+    "demo": "Learn More",
+    "offline": "[ Completed ]",
+    "prev": "Prev",
+    "next": "Next",
+    "pageFormat": "[ PAGE {current} / {total} ]",
+    "newTab": " (opens in a new tab)",
+    "viewGithub": "View Full GitHub →",
+    "comingSoon": "Coming Soon",
+    "missingImage": "Screenshot Missing",
+    "noImage": "No Img",
+    "countFormat": "{count} Projects",
+    "expand": "Read more about {title}",
+    "close": "Close",
+    "clickHint": "Click to expand",
+    "openImage": "Enlarge image {n}",
+    "overview": "Overview",
+    "previewAlt": "Hovered Project Preview",
+    "prevImage": "Previous screenshot",
+    "nextImage": "Next screenshot",
+    "jumpImage": "Jump to image {n}",
+    "list": [
+      {
+        "id": "refugee-finder",
+        "title": "Refugee Finder",
+        "role": "Information & Data Visualization Project",
+        "subtitle": "Personal Project",
+        "dates": "2026",
+        "summary": "A free research website built with a teammate, covering 1,194 displacement situations from 1951 to 2025. It explains each one in plain language, and lets researchers trace every number back to the exact row it came from and export it with a full citation.",
+        "description": "Refugee Finder is a research website about forced displacement, built with my teammate Vivek Ray. It covers 1,194 displacement situations from 1951 to 2025, explains each one in plain language, and lets you trace every number back to the exact row it came from.\n- Interviewed researchers, professors and students using a 39-question guide, and grouped what we heard into 15 problems\n- Narrowed 50 ideas to 28 features and a 15-screen walkthrough\n- Combined data from UNHCR, IDMC, UCDP/PRIO, the World Bank and the Government of India\n- Tested with people outside the team and rewrote vague labels",
+        "tech": [
+          "UX Design",
+          "Data Visualization",
+          "Information Design"
+        ],
+        "stats": [
+          {
+            "label": "Function",
+            "value": "Design & Build"
+          },
+          {
+            "label": "Focus",
+            "value": "Forced Displacement"
+          },
+          {
+            "label": "Status",
+            "value": "Live"
+          }
+        ],
+        "github": "https://github.com/zaptec19/Refugee-Finder-Project",
+        "live": "https://refugee-finder-tool.vercel.app/",
+        "demo": "https://www.linkedin.com/pulse/designing-refugee-finder-honest-way-read-75-years-data-vishwa-sahay-wst9e/",
+        "images": [
+          "/images/projects/refugee-finder/home.webp",
+          "/images/projects/refugee-finder/trace-a-number.webp",
+          "/images/projects/refugee-finder/over-time.webp",
+          "/images/projects/refugee-finder/sketch-to-site.webp",
+          "/images/projects/refugee-finder/country-page.webp"
+        ]
+      },
+      {
+        "id": "abyss-inc",
+        "title": "Abyss Inc.",
+        "role": "3D Environmental Strategy Game",
+        "subtitle": "Team Project",
+        "dates": "2026",
+        "summary": "A 3D strategy game, made as a team project, where you run a deep-sea mining company and face the damage it causes. Mine ore, change the company's rules, clean up oil slicks and rebuild the coral reefs you harmed, playing solo or in two-player online co-op.",
+        "description": "Abyss Inc. is a 3D deep-sea mining and coral restoration strategy game, made as a team project. It lets players experience profit versus nature first-hand: you can change the rules of your business, but you cannot change the laws of nature.\n- Start with a $120K company grant and mine ore from the seabed\n- Enact up to two permanent rule changes, on extraction and on mineral sales\n- Skim oil slicks, scrub silt off corals and solve water-flow puzzles to replant the reef\n- Play solo or in two-player online co-op\n- Built with Three.js, the Web Audio API and Vite",
+        "tech": [
+          "Game Design",
+          "Three.js",
+          "Sustainability"
+        ],
+        "stats": [
+          {
+            "label": "Function",
+            "value": "Game Design & Build"
+          },
+          {
+            "label": "Focus",
+            "value": "Ocean Conservation"
+          },
+          {
+            "label": "Status",
+            "value": "Live"
+          }
+        ],
+        "github": "https://github.com/VivekRay19/abyss-inc",
+        "live": "https://abyss-inc.vercel.app/",
+        "demo": "",
+        "images": [
+          "/images/projects/abyss-inc/title-screen.webp",
+          "/images/projects/abyss-inc/reef-cleaning.webp",
+          "/images/projects/abyss-inc/ship.webp",
+          "/images/projects/abyss-inc/seabed.webp",
+          "/images/projects/abyss-inc/rule-change.webp"
+        ]
+      },
+      {
+        "id": "mahindra-genai-analytics",
+        "featured": true,
+        "title": "Data Analytics & GenAI Platform",
+        "role": "Product Design & AI Intern",
+        "subtitle": "Mahindra & Mahindra Ltd",
+        "dates": "May 2026 — July 2026",
+        "summary": "Designed the end-to-end UI/UX of an internal GenAI-powered conversational analytics platform, built its automobile industry knowledge base for LLM training, and mapped Sales dashboard filters into structured, LLM-readable schematics with product and data teams.",
+        "description": "Recently interned as a Product Design & AI Intern at Mahindra & Mahindra, contributing to Mahindra's internal Conversational Analytics AI initiative.\n- Designed the end-to-end UI/UX for an internal GenAI-powered Conversational Analytics platform\n- Developed a comprehensive India automobile industry knowledge base for LLM training and context\n- Mapped Sales domain filter hierarchies from existing Qlik dashboards into structured, LLM-readable schematics\n- Collaborated cross-functionally with product and data teams within an enterprise analytics workflow\nDetails confidential, happy to discuss in conversation.",
+        "tech": [
+          "Product Design",
+          "GenAI",
+          "Data Analytics"
+        ],
+        "stats": [
+          {
+            "label": "Function",
+            "value": "New Product Development"
+          },
+          {
+            "label": "Focus",
+            "value": "Analytics + GenAI"
+          },
+          {
+            "label": "Status",
+            "value": "Completed"
+          }
+        ],
+        "github": "",
+        "demo": "https://www.linkedin.com/posts/vishwa-sahay-bab970329_mahindra-mahindraandmahindra-summerinternship-ugcPost-7462869065984892928-LL78/",
+        "images": [
+          "/images/projects/mahindra/chat-interface.webp",
+          "/images/projects/mahindra/filter-mapping.webp",
+          "/images/projects/mahindra/knowledge-base.webp",
+          "/images/projects/mahindra/mahindra-gate.webp"
+        ]
+      },
+      {
+        "id": "ev-dashboard",
+        "title": "EV Charging Dashboard",
+        "role": "Site-Planning Data Dashboard",
+        "subtitle": "Personal Project",
+        "dates": "2026",
+        "summary": "An interactive dashboard that shows where EV demand is outrunning public charging in India. It compares registrations, growth and chargers across states, then drills down to local transport offices to help plan new charging sites.",
+        "description": "A dashboard built to answer one question: where is EV demand outrunning public charging in India, and what kind of charging does that demand need?\n- Covers 39,52,322 EV registrations from January 2019 to May 2024, and 12,146 public chargers\n- Ranks 32 states by EVs per public charger, with the widest gaps in Bihar and Assam\n- Links a map, trends, rankings and vehicle mix, so picking a state updates every view\n- Cleans the raw data with a Python pipeline, and says plainly what the data doesn't show\n- Built with React, TypeScript and D3",
+        "tech": [
+          "Data Visualization",
+          "React",
+          "D3"
+        ],
+        "stats": [
+          {
+            "label": "Function",
+            "value": "Design & Build"
+          },
+          {
+            "label": "Focus",
+            "value": "EV Infrastructure"
+          },
+          {
+            "label": "Status",
+            "value": "Live"
+          }
+        ],
+        "github": "https://github.com/zaptec19/EVs_Dashboard",
+        "live": "https://ev-charging-dashboard-two.vercel.app/",
+        "demo": "",
+        "images": [
+          "/images/projects/ev-dashboard/growth-map.webp",
+          "/images/projects/ev-dashboard/overview.webp",
+          "/images/projects/ev-dashboard/national-trend.webp",
+          "/images/projects/ev-dashboard/state-view.webp"
+        ]
+      },
+      {
+        "id": "role-foundation",
+        "title": "Community Welfare & Outreach",
+        "role": "Development & Outreach Intern",
+        "subtitle": "Prakash Jayantilal Chauhan Foundation (Parle Agro)",
+        "dates": "May 2025 — July 2025",
+        "summary": "Supported a community welfare and education NGO through outreach, documentation, communications and reporting, working with community members, staff and stakeholders to help deliver its programmes.",
+        "description": "- Supported documentation, communications, and programme-support activities for a community welfare and education-focused NGO\n- Assisted outreach and community engagement efforts across diverse stakeholder groups\n- Developed structured reporting and professional documentation practices\n- Contributed to programme delivery by coordinating with community members, staff, and external stakeholders",
+        "tech": [
+          "Community Outreach",
+          "Documentation",
+          "Reporting"
+        ],
+        "stats": [
+          {
+            "label": "Function",
+            "value": "Development & Outreach"
+          },
+          {
+            "label": "Focus",
+            "value": "Welfare + Education"
+          },
+          {
+            "label": "Status",
+            "value": "Completed"
+          }
+        ],
+        "github": "",
+        "demo": "https://pjcfoundation.in/",
+        "images": [
+          "/images/projects/foundation/community-outreach.webp",
+          "/images/projects/foundation/documentation.webp",
+          "/images/projects/foundation/skill-courses.webp",
+          "/images/projects/foundation/focus-areas.webp"
+        ]
+      },
+      {
+        "id": "slot-6",
+        "title": "",
+        "description": "",
+        "tech": [],
+        "github": "",
+        "demo": "",
+        "images": []
+      },
+      {
+        "id": "slot-7",
+        "title": "",
+        "description": "",
+        "tech": [],
+        "github": "",
+        "demo": "",
+        "images": []
+      },
+      {
+        "id": "slot-8",
+        "title": "",
+        "description": "",
+        "tech": [],
+        "github": "",
+        "demo": "",
+        "images": []
+      }
+    ]
+  },
+  "cta": {
+    "quote": "People who are crazy enough to think they can change the world are the ones who do.",
+    "attribution": "Steve Jobs",
+    "title": "Let's build something",
+    "description": "Internships, collaborations, projects and startup ideas.",
+    "button": "Get in touch"
+  },
+  "contact": {
+    "lets": "Let's",
+    "talk": "Talk",
+    "description": "Always open to conversations around product design, technology, and the intersection of the two. Whether it's an internship opportunity, a collaboration, a project, a startup idea, a research paper, or just a conversation about tech, design, Formula 1 and football, feel free to reach out.",
+    "networks": "Find me on",
+    "nameLabel": "Name",
+    "emailLabel": "Email",
+    "emailPlaceholder": "...@example.com",
+    "messageLabel": "Message",
+    "messagePlaceholder": "Tell me about the role, project or idea...",
+    "btnSending": "Sending...",
+    "btnSend": "Send Message",
+    "errEmail": "VALID EMAIL IS REQUIRED.",
+    "errMessage": "MESSAGE MUST BE AT LEAST 13 CHARACTERS.",
+    "errSend": "FAILED TO SEND. PLEASE TRY AGAIN.",
+    "success": "Message Received. I'll be in touch.",
+    "newTab": " (opens in a new tab)",
+    "email": "vishwasahay19@gmail.com",
+    "social": [
+      {
+        "id": "github",
+        "name": "GitHub",
+        "label": "github.com/zaptec19",
+        "href": "https://github.com/zaptec19"
+      },
+      {
+        "id": "linkedin",
+        "name": "LinkedIn",
+        "label": "linkedin.com/in/vishwasahay",
+        "href": "https://linkedin.com/in/vishwasahay"
+      }
+    ],
+    "directEmail": "Direct Email:",
+    "copyEmail": "Copy Email",
+    "copied": "Copied!"
+  },
+  "footer": {
+    "name": "Vishwa Sahay",
+    "copyright": "© {year} Vishwa Sahay",
+    "backToTop": "↑ Back to top",
+    "cycleTheme": "Cycle Theme",
+    "textOnlyMode": "Text-Only Mode",
+    "exitTextMode": "Exit Text Mode",
+    "openActions": "Open Actions",
+    "closeActions": "Close Actions"
+  },
+  "menu": {
+    "systemMenu": "System_Menu",
+    "copy": "Copy",
+    "paste": "Paste",
+    "copyUrl": "Copy URL",
+    "specs": "Specs",
+    "contact": "Contact",
+    "newTab": " (opens in a new tab)",
+    "source": "Source",
+    "sourceHref": "https://github.com/zaptec19/portfolio"
+  },
+  "tabTitles": {
+    "hero": "Vishwa Sahay | Tech, Design & Business",
+    "projects": "Work | Vishwa Sahay",
+    "contact": "Contact | Vishwa Sahay",
+    "about": "About | Vishwa Sahay",
+    "cv": "CV | Vishwa Sahay"
+  },
+  "about": {
+    "returnGrid": "Return to Grid",
+    "about": "About",
+    "me": "me",
+    "education": "Education",
+    "educationList": [
+      {
+        "school": "FLAME University",
+        "logo": "/images/flame-university.svg",
+        "degree": "B.Sc. Computer Science & Design (Hons.) // 2028",
+        "description": ""
+      },
+      {
+        "school": "",
+        "logo": "",
+        "degree": "",
+        "description": "CBSE (10+2) Commerce + Applied Mathematics (2024)"
+      }
+    ],
+    "clearances": "Experience",
+    "techArsenal": "Skills",
+    "skills": "Stack",
+    "whoIAm": "Who I Am",
+    "summary": "About Me",
+    "bioP1": "That line has stuck with me since I was young. I've always been fascinated by how technology actually works underneath the surface, how a satellite light-years away can be told what to do by the touch of a single button at someone's desk, how something as ordinary as a telephone is, when you really think about it, a small miracle of engineering. There's no real ceiling to what technology can do, every decade seems to prove that whatever we think is the limit, isn't. That curiosity is what pulled me towards Computer Science, not as just another degree to get through, but as a gateway into building things that genuinely matter. I'd rather spend my time discovering my own path than walking one someone else already laid out, that's the part that excites me most about this field, it's still being written.",
+    "bioP2": "Outside of academics and internships, I play football and train regularly at the gym, both have taught me a kind of discipline that carries over into everything else I do. I follow Formula 1 closely, partly for the racing and partly because it sits at this fascinating intersection of engineering, design, and split-second decision-making under pressure, which honestly mirrors a lot of what draws me to product work. I'm drawn to well-built tech products and the thinking behind them, and Steve Jobs in particular has shaped how I see the overlap between design, technology, and ambition, not just what he built, but how relentlessly he cared about the details no one else would notice. My first real hands-on project was back in 8th grade: an automatic hand sanitiser dispenser built with IR sensors and an Arduino board. It wasn't much, but it's where the instinct to actually build things, rather than just learn about them, first kicked in and that instinct hasn't really left since, whether it's through code, design, or whatever I end up tinkering with next.",
+    "newTab": " (opens in a new tab)",
+    "timeline": [
+      {
+        "title": "Product Design & AI Intern",
+        "organization": "Mahindra & Mahindra",
+        "dates": "May 2026 — July 2026"
+      },
+      {
+        "title": "Development & Outreach Intern",
+        "organization": "Prakash Jayantilal Chauhan Foundation (Parle Agro)",
+        "dates": "May 2025 — July 2025"
+      }
+    ],
+    "intro": "I bring hands-on experience across product design, data analytics, and community-focused work, spanning a corporate internship at Mahindra & Mahindra and a non-profit internship in education and community welfare. My approach combines design thinking with technical grounding in computer science, across UX research, GenAI product testing, and structured documentation.",
+    "stack": [
+      {
+        "title": "Languages",
+        "items": [
+          {
+            "name": "C++",
+            "role": "",
+            "icon": "/images/skills/cplusplus.svg",
+            "url": ""
+          },
+          {
+            "name": "Python",
+            "role": "",
+            "icon": "/images/skills/python.svg",
+            "url": ""
+          },
+          {
+            "name": "HTML/CSS",
+            "role": "",
+            "icon": "/images/skills/css.svg",
+            "url": ""
+          },
+          {
+            "name": "Java",
+            "role": "",
+            "icon": "/images/skills/java.svg",
+            "url": ""
+          }
+        ]
+      },
+      {
+        "title": "Tools",
+        "items": [
+          {
+            "name": "Figma",
+            "role": "",
+            "icon": "",
+            "url": ""
+          },
+          {
+            "name": "Pixelmator Pro",
+            "role": "",
+            "icon": "",
+            "url": ""
+          },
+          {
+            "name": "Final Cut Pro",
+            "role": "",
+            "icon": "",
+            "url": ""
+          }
+        ]
+      },
+      {
+        "title": "CS Foundations",
+        "items": [
+          {
+            "name": "Data Structures",
+            "role": "",
+            "icon": "",
+            "url": ""
+          },
+          {
+            "name": "Design & Analysis of Algorithms",
+            "role": "",
+            "icon": "",
+            "url": ""
+          },
+          {
+            "name": "Systems Programming",
+            "role": "",
+            "icon": "",
+            "url": ""
+          }
+        ]
+      },
+      {
+        "title": "Design",
+        "items": [
+          {
+            "name": "UX Design",
+            "role": "",
+            "icon": "",
+            "url": ""
+          },
+          {
+            "name": "Research",
+            "role": "",
+            "icon": "",
+            "url": ""
+          },
+          {
+            "name": "Design Thinking",
+            "role": "",
+            "icon": "",
+            "url": ""
+          },
+          {
+            "name": "Information & Data Visualisation",
+            "role": "",
+            "icon": "",
+            "url": ""
+          }
+        ]
+      },
+      {
+        "title": "Product",
+        "items": [
+          {
+            "name": "UX & Interaction Design",
+            "role": "",
+            "icon": "",
+            "url": ""
+          },
+          {
+            "name": "GenAI / Conversational AI Product Design",
+            "role": "",
+            "icon": "",
+            "url": ""
+          },
+          {
+            "name": "Enterprise Product Design Workflows",
+            "role": "",
+            "icon": "",
+            "url": ""
+          }
+        ]
+      },
+      {
+        "title": "Data & Testing",
+        "items": [
+          {
+            "name": "Data Analytics & Visualisation",
+            "role": "",
+            "icon": "",
+            "url": ""
+          },
+          {
+            "name": "Product Testing & Experimentation",
+            "role": "",
+            "icon": "",
+            "url": ""
+          },
+          {
+            "name": "GenAI Testing",
+            "role": "",
+            "icon": "",
+            "url": ""
+          }
+        ]
+      }
+    ],
+    "portrait": {
+      "src": "/images/portrait.jpg",
+      "alt": "Vishwa Sahay holding a camera"
+    },
+    "images": [
+      "/images/about-1.webp",
+      "/images/about-2.webp",
+      "/images/about-3.webp"
+    ],
+    "player": {
+      "pressToPlay": "Press to Play",
+      "previous": "Previous Track",
+      "next": "Next Track",
+      "play": "Play",
+      "pause": "Pause",
+      "tracks": [
+        {
+          "title": "med!cine",
+          "opus": "/track.opus",
+          "mp3": "/track.mp3"
+        },
+        {
+          "title": "Eternal Flame",
+          "opus": "/track2.opus",
+          "mp3": "/track2.mp3"
+        }
+      ]
+    }
+  },
+  "cv": {
+    "file": "",
+    "preview": "",
+    "sizeLabel": "1200 x 630 OG Ready",
+    "title": "Curriculum Vitae",
+    "subtitle": "Computer Science & Design",
+    "returnHome": "Return to Portfolio",
+    "downloadPdf": "Download PDF",
+    "openPdf": "Open Raw PDF",
+    "contactMe": "Get in Touch",
+    "lastUpdated": "Updated 2026",
+    "previewTitle": "CV Document Preview",
+    "fallbackMsg": "Your browser does not support inline PDF viewing. Please download the file below to view it.",
+    "newTab": " (opens in a new tab)",
+    "documentLabel": "Document // PDF",
+    "viewerLabel": "[ 100% Vector PDF ]"
+  },
+  "site": {
+    "url": "",
+    "name": "Vishwa Sahay",
+    "logo": "VS.",
+    "title": "Vishwa Sahay | Tech, Design & Business",
+    "description": "CS + Design Undergrad | Building at the Intersection of Tech, Design & Business",
+    "empty": "[ Empty ]"
+  },
+  "loader": {
+    "welcome": "Welcome",
+    "loading": "Loading",
+    "ready": "Ready"
+  },
+  "readerMode": {
+    "exit": "✕ Exit",
+    "exitLabel": "Exit text-only mode"
+  },
+  "email": {
+    "fromName": "Portfolio Contact",
+    "anonymous": "Anonymous",
+    "subject": "New Message from {name} via Portfolio",
+    "heading": "Portfolio Contact Form",
+    "details": "Contact Details",
+    "senderName": "Sender Name",
+    "senderEmail": "Sender Email",
+    "message": "Message",
+    "sentFrom": "Sent from"
+  },
+  "error": {
+    "system": "SYSTEM",
+    "error": "ERROR",
+    "description": "An unexpected exception has occurred in the application layer.",
+    "tryAgain": "Try Again",
+    "returnHome": "Return Home"
+  },
+  "notFound": {
+    "metaTitle": "404 - Page Not Found",
+    "title": "404",
+    "deadEnd": "Dead End",
+    "description": "The requested sector does not exist. You have wandered off the grid.",
+    "returnHome": "Return Home",
+    "playGame": "Play a Game",
+    "survival": "Survival",
+    "frameshift": "Frameshift",
+    "backToGames": "Back to Games Menu",
+    "survivalGame": {
+      "score": "Score",
+      "high": "High",
+      "start": "Play Survival",
+      "over": "System Failure",
+      "reboot": "Reboot",
+      "hint": "Left/Right: Move | Up: Shoot",
+      "bossZigzag": "ANOMALY: ZIGZAG",
+      "bossZigzagSub": "EVADE UNPREDICTABLE PATHS",
+      "bossHoming": "ANOMALY: HUNTER",
+      "bossHomingSub": "IT KNOWS WHERE YOU ARE",
+      "bossPhantom": "THREAT: PHANTOM",
+      "bossPhantomSub": "NOW YOU SEE ME",
+      "bossJuggernaut": "THREAT: JUGGERNAUT",
+      "bossJuggernautSub": "BRUTE FORCE DETECTED",
+      "bossPulsar": "THREAT: PULSAR",
+      "bossPulsarSub": "UNSTABLE GEOMETRY"
+    },
+    "frameshiftGame": {
+      "level": "Level",
+      "start": "Play Frameshift",
+      "over": "Crushed",
+      "reboot": "Restart",
+      "won": "System Escaped!",
+      "finish": "Finish",
+      "hints": [
+        "Left Click to shoot a stake into the floor. Hold Right Click to pull it up. Press R to recall stakes.",
+        "Pull a wall inward to create a narrow chimney. Wall-jump up it.",
+        "Pull the floor up to cross the first wall, then press R to drop the floor and go under the second.",
+        "Careful not to get crushed between the moving frame and static platforms.",
+        "The Final Test: Combine everything. Pull walls, drop floors, and recall mid-air."
+      ]
+    }
+  },
+  "easterEgg": {
+    "quote": "Purity of heart is to will one thing.",
+    "author": "— Søren Kierkegaard",
+    "abort": "Press [ESC] to abort sequence"
+  },
+  "carousel": {
+    "view": "View",
+    "close": "Close",
+    "closeLabel": "Close image view (press Esc)",
+    "seeWork": "See Work",
+    "swipe": "Swipe ← / →",
+    "tap": "Tap to view",
+    "enter": "Enter",
+    "items": [
+      {
+        "image": "/images/carousel/abyss-inc-title-screen.webp",
+        "title": "Abyss Inc.",
+        "description": "3D Environmental Strategy Game"
+      },
+      {
+        "image": "/images/carousel/refugee-finder-home.webp",
+        "title": "Refugee Finder",
+        "description": "Information & Data Visualization Project"
+      },
+      {
+        "image": "/images/carousel/mahindra-chat-interface.webp",
+        "title": "Data Analytics & GenAI Platform",
+        "description": "Product Design & AI Intern"
+      },
+      {
+        "image": "/images/carousel/ev-dashboard-growth-map.webp",
+        "title": "EV Charging Dashboard",
+        "description": "Site-Planning Data Dashboard"
+      },
+      {
+        "image": "/images/carousel/foundation-focus-areas.webp",
+        "title": "Community Welfare & Outreach",
+        "description": "Development & Outreach Intern"
+      },
+      {
+        "image": "/images/carousel/abyss-inc-ship.webp",
+        "title": "Abyss Inc.",
+        "description": "3D Environmental Strategy Game"
+      },
+      {
+        "image": "/images/carousel/refugee-finder-over-time.webp",
+        "title": "Refugee Finder",
+        "description": "Information & Data Visualization Project"
+      },
+      {
+        "image": "/images/carousel/mahindra-knowledge-base.webp",
+        "title": "Data Analytics & GenAI Platform",
+        "description": "Product Design & AI Intern"
+      },
+      {
+        "image": "/images/carousel/ev-dashboard-national-trend.webp",
+        "title": "EV Charging Dashboard",
+        "description": "Site-Planning Data Dashboard"
+      },
+      {
+        "image": "/images/carousel/foundation-community-outreach.webp",
+        "title": "Community Welfare & Outreach",
+        "description": "Development & Outreach Intern"
+      }
+    ]
+  }
+}
