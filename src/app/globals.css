@@ -531,6 +531,16 @@ html.theme-color section.brutalist-container-dark {
   color: #38BDF8 !important;
 }
 
+/* Experience box and 404 card: charcoal too, since light blue text is unreadable on white */
+html.theme-color .brutalist-container:not(.brutalist-container-dark) {
+  background-color: #12181F !important;
+  border-color: #38BDF8 !important;
+}
+
+html.theme-color .brutalist-container:not(.brutalist-container-dark) [class*="text-zinc"] {
+  color: #8CC3DF !important;
+}
+
 /* Degree line: same white as the university name above it */
 html.theme-color section.education-card.brutalist-container-dark p.education-degree {
   color: #FFFFFF !important;
