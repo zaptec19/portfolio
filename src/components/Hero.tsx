@@ -2,7 +2,7 @@
 
 import SplitText from "@/components/animata/text/split-text";
 import GlitchText from "@/components/GlitchText";
-import HeroCarabiner3D from "@/components/HeroCarabiner3D";
+import HeroLaptop3D from "@/components/HeroLaptop3D";
 import LocationMapTooltip from "@/components/LocationMapTooltip";
 import type { Dictionary } from "@/dictionaries";
 import { useNeumorphicTheme } from "@/hooks/useNeumorphicTheme";
@@ -41,13 +41,13 @@ export default function Hero({ dict }: { dict: Dictionary["hero"] }) {
 
   return (
     // Added 'relative' to contain the absolute background
-    <section id="hero" className="relative min-h-[100svh] flex flex-col justify-center items-start px-6 md:px-12 lg:px-24 border-b-8 border-black pt-24 md:pt-28 pb-8 md:pb-11 overflow-hidden bg-black">
+    <section id="hero" className="relative min-h-[100svh] flex flex-col justify-end lg:justify-center items-start px-6 md:px-12 lg:px-24 border-b-8 border-black pt-24 md:pt-28 pb-12 md:pb-16 lg:pb-11 overflow-hidden bg-black">
 
-      {/* --- 3D TACTICAL CARABINER BACKGROUND --- */}
-      <HeroCarabiner3D />
+      {/* --- 3D LAPTOP THAT ASSEMBLES ITSELF, OPENS AND WAVES --- */}
+      <HeroLaptop3D />
 
       {/* Added 'relative z-10' so the content sits above the 3D grid */}
-      <div className="relative z-10 w-full max-w-[75rem] mx-auto">
+      <div data-hero-text className="relative z-10 w-full max-w-[75rem] mx-auto">
 
         <div className="animate-slide-up relative z-10">
 
@@ -61,7 +61,7 @@ export default function Hero({ dict }: { dict: Dictionary["hero"] }) {
           {/* --- DESKTOP DESCRIPTION (Hidden on mobile) --- */}
           <HeroDescription
             dict={dict}
-            className={`hidden md:block text-lg md:text-2xl font-bold max-w-2xl leading-snug -ms-2 ps-2 hero-subtitle-backdrop mb-6 ${
+            className={`hidden md:block w-fit text-lg md:text-2xl font-bold max-w-2xl leading-snug -ms-2 ps-2 hero-subtitle-backdrop mb-6 ${
               isNeumorphic ? "text-[#2d3748]" : "text-white/80"
             }`}
           />

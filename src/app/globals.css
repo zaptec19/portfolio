@@ -405,6 +405,11 @@ html.invert-theme img {
   filter: invert(1) hue-rotate(180deg);
 }
 
+/* Same for the hero laptop, so its finish stays true */
+html.invert-theme .hero-laptop {
+  filter: invert(1) hue-rotate(180deg);
+}
+
 /* --- THEME 3: THE EMBER (COOL CHARCOAL & LIGHT BLUE) --- */
 
 html.theme-color,
