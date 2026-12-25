@@ -67,14 +67,14 @@ export default function Hero({ dict }: { dict: Dictionary["hero"] }) {
           />
 
           <h1 className="text-[15vw] sm:text-6xl md:text-8xl lg:text-[7.5rem] xl:text-[9rem] font-black uppercase tracking-tighter leading-[0.85]">
-            <SplitText text={dict.firstName} className="text-white hero-first-name z-10" />
+            <SplitText text={dict.firstName} className="text-white hero-first-name z-10" />{" "}
 
             <br />
 
             <span className="inline-flex mt-4 md:mt-4 transform -skew-x-6 z-20 relative">
               {/* Bottom Layer: Solid white text, unclipped, overflows naturally against the black hero bg */}
               <span className="absolute inset-0 text-white px-2 sm:px-4 z-0 pointer-events-none flex items-center" aria-hidden="true">
-                <GlitchText text={dict.lastName} />
+                <GlitchText text={dict.lastName} decorative />
               </span>
 
               {/* Top Layer: White bg, black text, clipped to padding box */}
@@ -84,7 +84,7 @@ export default function Hero({ dict }: { dict: Dictionary["hero"] }) {
 
               {/* Structural Layer: Invisible, sets wrapper dimensions */}
               <span className="relative invisible px-2 sm:px-4 z-[-1] pointer-events-none flex items-center" aria-hidden="true">
-                <GlitchText text={dict.lastName} />
+                <GlitchText text={dict.lastName} decorative />
               </span>
             </span>
           </h1>

@@ -5,7 +5,7 @@ import React, { useCallback, useRef, useState } from "react";
 import Image from "next/image";
 import { motion, AnimatePresence } from "framer-motion";
 import { playTick } from "@/utils/audio";
-import { dict as siteDict, socialHref, type Dictionary, type Project } from "@/dictionaries";
+import { dict as siteDict, socialHref, type Dictionary, type Project, type ProjectImage } from "@/dictionaries";
 import DecryptText from "@/components/DecryptText";
 import ProjectModal, { measureCard, type CardOrigin } from "@/components/ProjectModal";
 import { useNeumorphicTheme } from "@/hooks/useNeumorphicTheme";
@@ -52,14 +52,14 @@ const GithubIcon = ({ size = 20 }: { size?: number }) => (
 interface HoveredImageOverlayProps {
   cardIndex: number;
   hoveredIndex: number;
-  imageSrc: string;
+  image?: ProjectImage;
   isNeumorphic: boolean;
 }
 
 const HoveredImageOverlay = ({
   cardIndex,
   hoveredIndex,
-  imageSrc,
+  image,
   isNeumorphic,
 }: HoveredImageOverlayProps) => {
   const colTarget = cardIndex % 2;
@@ -101,10 +101,10 @@ const HoveredImageOverlay = ({
         isNeumorphic ? "bg-white" : "bg-black"
       }`}
     >
-      {imageSrc ? (
+      {image ? (
         <Image
-          src={imageSrc}
-          alt={siteDict.projects.previewAlt}
+          src={image.src}
+          alt={image.alt}
           fill
           sizes="(max-width: 1024px) 100vw, 50vw"
           className={`w-full h-full object-cover border-4 ${
@@ -228,11 +228,11 @@ interface ProjectCardProps {
   disableObserver?: boolean;
   isNeumorphic?: boolean;
   asHeading?: boolean;
-  hoveredImages?: string[] | null;
+  hoveredImages?: ProjectImage[] | null;
   hoveredTitle?: string | null;
   cardIndex?: number;
   hoveredIndex?: number | null;
-  onHover?: (images: string[], title: string, index: number) => void;
+  onHover?: (images: ProjectImage[], title: string, index: number) => void;
   onLeave?: () => void;
   isOpen?: boolean;
   onOpen?: (card: HTMLElement, byKeyboard: boolean) => void;
@@ -257,14 +257,14 @@ const ProjectCard = ({
   const [isToggled, setIsToggled] = useState(false);
   const cardRef = useRef<HTMLDivElement>(null);
 
-  const mainImage = project.images?.[0] || "";
+  const mainImage = project.images[0];
   const title = project.title;
   const subtitle = subtitleOf(project);
 
-  let otherImage = "";
+  let otherImage: ProjectImage | undefined;
   if (hoveredImages && hoveredIndex !== null && cardIndex !== undefined) {
     const imageIndex = cardIndex < hoveredIndex ? cardIndex : cardIndex - 1;
-    otherImage = hoveredImages[imageIndex] || "";
+    otherImage = hoveredImages[imageIndex];
   }
 
   const cardContent = (
@@ -303,7 +303,7 @@ const ProjectCard = ({
           <HoveredImageOverlay
             cardIndex={cardIndex}
             hoveredIndex={hoveredIndex}
-            imageSrc={otherImage}
+            image={otherImage}
             isNeumorphic={isNeumorphic}
           />
         )}
@@ -374,8 +374,8 @@ const ProjectCard = ({
         }`}>
           {mainImage ? (
             <Image
-              src={mainImage}
-              alt={title}
+              src={mainImage.src}
+              alt={mainImage.alt}
               fill
               sizes="(max-width: 1024px) 100vw, 50vw"
               className={`w-full h-full object-cover border-4 ${
@@ -423,7 +423,7 @@ const ProjectCard = ({
 interface PlaceholderCardProps {
   index: number;
   hoveredTitle: string | null;
-  hoveredImages: string[] | null;
+  hoveredImages: ProjectImage[] | null;
   hoveredIndex: number | null;
   isNeumorphic: boolean;
 }
@@ -436,10 +436,10 @@ const PlaceholderCard = ({
   isNeumorphic
 }: PlaceholderCardProps) => {
   // Find the image for this slot from the hovered card's images
-  let otherImage = "";
+  let otherImage: ProjectImage | undefined;
   if (hoveredImages && hoveredIndex !== null) {
     const imageIndex = index < hoveredIndex ? index : index - 1;
-    otherImage = hoveredImages[imageIndex] || "";
+    otherImage = hoveredImages[imageIndex];
   }
 
   return (
@@ -460,7 +460,7 @@ const PlaceholderCard = ({
             <HoveredImageOverlay
               cardIndex={index}
               hoveredIndex={hoveredIndex}
-              imageSrc={otherImage}
+              image={otherImage}
               isNeumorphic={isNeumorphic}
             />
           )}
@@ -488,10 +488,10 @@ const MobileProjectCard = ({
   isNeumorphic,
 }: MobileProjectCardProps) => {
   const [activeImageIndex, setActiveImageIndex] = useState(0);
-  const images = project.images && project.images.length > 0 ? project.images.filter(Boolean) : [];
+  const images = project.images;
   const totalImages = images.length;
-  const currentImage = images[activeImageIndex] || "";
-  const thumb = images[0] || "";
+  const currentImage = images[activeImageIndex];
+  const thumb = images[0];
   const title = project.title;
   const subtitle = subtitleOf(project);
 
@@ -535,8 +535,8 @@ const MobileProjectCard = ({
         <div className="relative shrink-0 w-[84px] min-h-[84px]">
           {thumb ? (
             <Image
-              src={thumb}
-              alt={title}
+              src={thumb.src}
+              alt={thumb.alt}
               fill
               sizes="84px"
               className={`object-cover border-e-4 ${
@@ -645,8 +645,8 @@ const MobileProjectCard = ({
                     className="absolute inset-0 w-full h-full cursor-grab active:cursor-grabbing"
                   >
                     <Image
-                      src={currentImage}
-                      alt={`${title} ${activeImageIndex + 1}`}
+                      src={currentImage.src}
+                      alt={currentImage.alt}
                       fill
                       sizes="100vw"
                       className="object-cover object-top pointer-events-none"
@@ -698,7 +698,7 @@ const MobileProjectCard = ({
                   {/* Multi-image interactive Dots Indicator */}
                   {totalImages > 1 && (
                     <div className="absolute bottom-2.5 left-1/2 -translate-x-1/2 z-20 flex items-center gap-1.5 px-2.5 py-1 bg-black/70 backdrop-blur-sm border border-white/20 rounded-full">
-                      {images.map((_: string, di: number) => {
+                      {images.map((_, di: number) => {
                         const isActive = di === activeImageIndex;
                         return (
                           <button
@@ -820,7 +820,7 @@ export default function Projects({ dict }: { dict: ProjectsDictionary }) {
   const isNeumorphic = useNeumorphicTheme();
   const [expandedMobileIndex, setExpandedMobileIndex] = useState<number | null>(null);
   const mobileSwipeRef = useRef<HTMLDivElement>(null);
-  const [hoveredImages, setHoveredImages] = useState<string[] | null>(null);
+  const [hoveredImages, setHoveredImages] = useState<ProjectImage[] | null>(null);
   const [hoveredTitle, setHoveredTitle] = useState<string | null>(null);
   const [hoveredIndex, setHoveredIndex] = useState<number | null>(null);
 
@@ -907,7 +907,7 @@ export default function Projects({ dict }: { dict: ProjectsDictionary }) {
       <div className="relative z-10 flex flex-col md:flex-row md:items-end justify-between mb-4 lg:mb-6 gap-2 md:gap-4 flex-none">
         <div className="w-full md:w-auto">
           <h2 className="text-4xl sm:text-5xl md:text-7xl font-black uppercase tracking-tighter leading-none">
-            <DecryptText text={titleFirst} />
+            <DecryptText text={titleFirst} />{" "}
             <br />
             {titleRest && <DecryptText text={titleRest} />}
           </h2>

@@ -353,11 +353,11 @@ export default function AboutClient({
             <ArrowLeft size={24} /> {dict.returnGrid}
           </Link>
           <h1 className="text-6xl md:text-8xl font-black uppercase tracking-tighter leading-none flex flex-wrap items-baseline gap-4 text-white about-title">
-            <DecryptText text={dict.about} />
+            <DecryptText text={dict.about} />{" "}
             <span className="relative inline-block align-baseline transform -skew-x-2">
               {/* Bottom Layer: Solid white text, unclipped, overflows naturally as white text against dark page bg */}
               <span className="absolute inset-0 text-white px-4 z-0 pointer-events-none flex items-center" aria-hidden="true">
-                <DecryptText text={dict.me} />
+                <DecryptText text={dict.me} decorative />
               </span>
 
               {/* Top Layer: White bg, black text, clipped to padding box */}
@@ -367,7 +367,7 @@ export default function AboutClient({
 
               {/* Structural Layer: Invisible, sets wrapper dimensions */}
               <span className="relative invisible px-4 z-[-1] pointer-events-none flex items-center" aria-hidden="true">
-                <DecryptText text={dict.me} />
+                <DecryptText text={dict.me} decorative />
               </span>
             </span>
           </h1>

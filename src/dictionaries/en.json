@@ -44,9 +44,8 @@
     "expand": "Read more about {title}",
     "close": "Close",
     "clickHint": "Click to expand",
-    "openImage": "Enlarge image {n}",
+    "openImage": "Enlarge image {n}: {alt}",
     "overview": "Overview",
-    "previewAlt": "Hovered Project Preview",
     "prevImage": "Previous screenshot",
     "nextImage": "Next screenshot",
     "jumpImage": "Jump to image {n}",
@@ -55,7 +54,7 @@
         "id": "refugee-finder",
         "title": "Refugee Finder",
         "role": "Information & Data Visualization Project",
-        "subtitle": "Personal Project",
+        "subtitle": "Team Project",
         "dates": "2026",
         "summary": "A free research website built with a teammate, covering 1,194 displacement situations from 1951 to 2025. It explains each one in plain language, and lets researchers trace every number back to the exact row it came from and export it with a full citation.",
         "description": "Refugee Finder is a research website about forced displacement, built with my teammate Vivek Ray. It covers 1,194 displacement situations from 1951 to 2025, explains each one in plain language, and lets you trace every number back to the exact row it came from.\n- Interviewed researchers, professors and students using a 39-question guide, and grouped what we heard into 15 problems\n- Narrowed 50 ideas to 28 features and a 15-screen walkthrough\n- Combined data from UNHCR, IDMC, UCDP/PRIO, the World Bank and the Government of India\n- Tested with people outside the team and rewrote vague labels",
@@ -82,11 +81,26 @@
         "live": "https://refugee-finder-tool.vercel.app/",
         "demo": "https://www.linkedin.com/pulse/designing-refugee-finder-honest-way-read-75-years-data-vishwa-sahay-wst9e/",
         "images": [
-          "/images/projects/refugee-finder/home.webp",
-          "/images/projects/refugee-finder/trace-a-number.webp",
-          "/images/projects/refugee-finder/over-time.webp",
-          "/images/projects/refugee-finder/sketch-to-site.webp",
-          "/images/projects/refugee-finder/country-page.webp"
+          {
+            "src": "/images/projects/refugee-finder/home.webp",
+            "alt": "Refugee Finder home page, with a search box above a globe shaded by the number of people displaced from each country"
+          },
+          {
+            "src": "/images/projects/refugee-finder/trace-a-number.webp",
+            "alt": "Refugee Finder panel tracing the figure of 89,507 Sri Lankan refugees in India back to its original UNHCR data row"
+          },
+          {
+            "src": "/images/projects/refugee-finder/over-time.webp",
+            "alt": "Refugee Finder chart of Afghan refugees in Pakistan from 1979 to 2025, with conflict years shaded"
+          },
+          {
+            "src": "/images/projects/refugee-finder/sketch-to-site.webp",
+            "alt": "Hand-drawn wireframe of the over-time chart next to the finished page on Refugee Finder"
+          },
+          {
+            "src": "/images/projects/refugee-finder/country-page.webp",
+            "alt": "Refugee Finder page for Germany, with a locator map and refugee counts for 2025"
+          }
         ]
       },
       {
@@ -120,11 +134,26 @@
         "live": "https://abyss-inc.vercel.app/",
         "demo": "",
         "images": [
-          "/images/projects/abyss-inc/title-screen.webp",
-          "/images/projects/abyss-inc/reef-cleaning.webp",
-          "/images/projects/abyss-inc/ship.webp",
-          "/images/projects/abyss-inc/seabed.webp",
-          "/images/projects/abyss-inc/rule-change.webp"
+          {
+            "src": "/images/projects/abyss-inc/title-screen.webp",
+            "alt": "Abyss Inc. title screen, with a mining vehicle on a coral reef and buttons for single player and two-player co-op"
+          },
+          {
+            "src": "/images/projects/abyss-inc/reef-cleaning.webp",
+            "alt": "Abyss Inc. reef-cleaning screen, with brown sediment covering part of a colourful coral reef"
+          },
+          {
+            "src": "/images/projects/abyss-inc/ship.webp",
+            "alt": "The mining ship at sea in Abyss Inc., with Captain Harlin welcoming the player aboard"
+          },
+          {
+            "src": "/images/projects/abyss-inc/seabed.webp",
+            "alt": "A tracked mining machine on the seabed in Abyss Inc., among ore, jellyfish and coral"
+          },
+          {
+            "src": "/images/projects/abyss-inc/rule-change.webp",
+            "alt": "Abyss Inc. rule-change screen, asking the player to choose between continuous extraction and a restoration-first permit"
+          }
         ]
       },
       {
@@ -158,10 +187,22 @@
         "github": "",
         "demo": "https://www.linkedin.com/posts/vishwa-sahay-bab970329_mahindra-mahindraandmahindra-summerinternship-ugcPost-7462869065984892928-LL78/",
         "images": [
-          "/images/projects/mahindra/chat-interface.webp",
-          "/images/projects/mahindra/filter-mapping.webp",
-          "/images/projects/mahindra/knowledge-base.webp",
-          "/images/projects/mahindra/mahindra-gate.webp"
+          {
+            "src": "/images/projects/mahindra/chat-interface.webp",
+            "alt": "Concept illustration of a chat window answering “Which region grew the most?” with a bar chart"
+          },
+          {
+            "src": "/images/projects/mahindra/filter-mapping.webp",
+            "alt": "Concept illustration of sales dashboard filters, from zone to state to city, mapped into a structured schema"
+          },
+          {
+            "src": "/images/projects/mahindra/knowledge-base.webp",
+            "alt": "Concept illustration of a knowledge base linking market, segments, brands, models, customers, fuel types and policy to an LLM"
+          },
+          {
+            "src": "/images/projects/mahindra/mahindra-gate.webp",
+            "alt": "The entrance gate of a Mahindra site, with the company name in red across the top"
+          }
         ]
       },
       {
@@ -195,10 +236,22 @@
         "live": "https://ev-charging-dashboard-two.vercel.app/",
         "demo": "",
         "images": [
-          "/images/projects/ev-dashboard/growth-map.webp",
-          "/images/projects/ev-dashboard/overview.webp",
-          "/images/projects/ev-dashboard/national-trend.webp",
-          "/images/projects/ev-dashboard/state-view.webp"
+          {
+            "src": "/images/projects/ev-dashboard/growth-map.webp",
+            "alt": "EV Charging Dashboard in dark mode, with a map of EV growth by Indian state, a registrations chart and a ranking of EVs per charger"
+          },
+          {
+            "src": "/images/projects/ev-dashboard/overview.webp",
+            "alt": "EV Charging Dashboard overview, showing 338.8 EVs per public charger across India and the widest gaps in Bihar and Assam"
+          },
+          {
+            "src": "/images/projects/ev-dashboard/national-trend.webp",
+            "alt": "Stacked bar chart of yearly EV registrations in India by vehicle type, rising to 14,97,796 in FY2025"
+          },
+          {
+            "src": "/images/projects/ev-dashboard/state-view.webp",
+            "alt": "EV Charging Dashboard with Assam selected, updating the map, the registrations chart and the ranking"
+          }
         ]
       },
       {
@@ -231,10 +284,22 @@
         "github": "",
         "demo": "https://pjcfoundation.in/",
         "images": [
-          "/images/projects/foundation/community-outreach.webp",
-          "/images/projects/foundation/documentation.webp",
-          "/images/projects/foundation/skill-courses.webp",
-          "/images/projects/foundation/focus-areas.webp"
+          {
+            "src": "/images/projects/foundation/community-outreach.webp",
+            "alt": "Concept illustration of community outreach, linking a person to families, teachers, volunteers, partners, staff and learners"
+          },
+          {
+            "src": "/images/projects/foundation/documentation.webp",
+            "alt": "Concept illustration of documentation moving from notes to a draft to a finished report"
+          },
+          {
+            "src": "/images/projects/foundation/skill-courses.webp",
+            "alt": "The foundation’s website listing its courses in beauty, hair styling, retail, electronics and computers"
+          },
+          {
+            "src": "/images/projects/foundation/focus-areas.webp",
+            "alt": "Concept illustration titled “Building self-reliance”, showing early learning, skills training and care for nature"
+          }
         ]
       },
       {

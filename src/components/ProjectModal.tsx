@@ -6,7 +6,7 @@ import Image from "next/image";
 import { animate, AnimatePresence, motion, usePresence, useReducedMotion, type Variants } from "framer-motion";
 import { X } from "lucide-react";
 import { playTick } from "@/utils/audio";
-import type { Dictionary, Project } from "@/dictionaries";
+import type { Dictionary, Project, ProjectImage } from "@/dictionaries";
 
 /** Where the small card sits on screen, and its title inside it. The big card grows out of this. */
 export interface CardOrigin {
@@ -195,16 +195,15 @@ const ZoomedView = ({ image, closeLabel, isNeumorphic, onClose }: ZoomedViewProp
 
 /** The project's images, flying out from behind the card to either side of it. */
 interface SurroundingImagesProps {
-  images: string[];
-  title: string;
+  images: ProjectImage[];
   label: string;
   isPresent: boolean;
   onZoom: (image: ZoomedImage) => void;
 }
 
-const SurroundingImages = ({ images, title, label, isPresent, onZoom }: SurroundingImagesProps) => {
+const SurroundingImages = ({ images, label, isPresent, onZoom }: SurroundingImagesProps) => {
   const half = Math.floor(images.length / 2);
-  return images.map((src, i) => {
+  return images.map(({ src, alt }, i) => {
     const onLeft = i < half;
     const column = onLeft ? half : images.length - half;
     const row = onLeft ? i : i - half;
@@ -224,14 +223,14 @@ const SurroundingImages = ({ images, title, label, isPresent, onZoom }: Surround
         <motion.button
           type="button"
           aria-haspopup="dialog"
-          aria-label={label.replace("{n}", String(i + 1))}
+          aria-label={label.replace("{n}", String(i + 1)).replace("{alt}", alt)}
           onClick={(event) => {
             const picture = event.currentTarget.querySelector("img");
             if (!picture?.naturalWidth) return;
             playTick();
             onZoom({
               src,
-              alt: `${title} ${i + 1}`,
+              alt,
               source: event.currentTarget,
               preview: picture.currentSrc,
               ratio: picture.naturalWidth / picture.naturalHeight,
@@ -248,7 +247,7 @@ const SurroundingImages = ({ images, title, label, isPresent, onZoom }: Surround
           }
           className="project-card-modal group relative block w-full aspect-[16/10] overflow-hidden cursor-pointer"
         >
-          <Image src={src} alt={`${title} ${i + 1}`} fill sizes="28rem" className="object-cover object-left-top transition-transform duration-500 group-hover:scale-105" />
+          <Image src={src} alt={alt} fill sizes="28rem" className="object-cover object-left-top transition-transform duration-500 group-hover:scale-105" />
         </motion.button>
       </div>
     );
@@ -325,7 +324,7 @@ export default function ProjectModal({
         className={`absolute inset-0 backdrop-blur-sm ${isNeumorphic ? "bg-[#a3b1c6]/50" : "bg-black/75"}`}
       />
 
-      <SurroundingImages images={project.images.filter(Boolean)} title={project.title} label={dict.openImage} isPresent={isPresent} onZoom={setZoomed} />
+      <SurroundingImages images={project.images} label={dict.openImage} isPresent={isPresent} onZoom={setZoomed} />
 
       <div ref={boxRef} className="project-card-modal fixed overflow-hidden">
         <motion.div

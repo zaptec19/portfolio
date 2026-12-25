@@ -6,12 +6,19 @@ import { useInView, useReducedMotion } from "framer-motion";
 // The characters used for the scrambling effect
 const CHARS = "ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789!@#$%^&*()_+-=[]{}|;:,.<>?";
 
+/**
+ * Text that unscrambles when it comes into view. The real text is in the page once, for screen
+ * readers and search engines. The letters on screen are drawn with CSS, so they never repeat it.
+ */
 export default function DecryptText({
   text,
-  className = ""
+  className = "",
+  decorative = false,
 }: {
   text: string;
   className?: string;
+  /** For extra layers of a heading that already has its text */
+  decorative?: boolean;
 }) {
   const [scrambledText, setScrambledText] = useState(text);
   const ref = useRef<HTMLSpanElement>(null);
@@ -70,12 +77,11 @@ export default function DecryptText({
 
   return (
     <span ref={ref} className={`inline-flex items-baseline ${className}`}>
+      {!decorative && <span className="sr-only">{text}</span>}
       {text.split("").map((realChar, index) => {
         if (realChar === " ") {
           return (
-            <span key={index} className="inline-block whitespace-pre">
-              {" "}
-            </span>
+            <span key={index} aria-hidden="true" data-char=" " className="inline-block whitespace-pre before:content-[attr(data-char)]" />
           );
         }
 
@@ -84,17 +90,14 @@ export default function DecryptText({
         return (
           <span
             key={index}
+            aria-hidden="true"
             className="relative inline-block align-baseline select-none"
           >
             {/* Ghost invisible element: locks the exact layout width of this character */}
-            <span className="invisible opacity-0 pointer-events-none" aria-hidden="true">
-              {realChar}
-            </span>
+            <span data-char={realChar} className="invisible opacity-0 pointer-events-none before:content-[attr(data-char)]" />
 
             {/* Scrambled element: absolute top-0 left-0 cannot affect container layout width */}
-            <span className="absolute top-0 left-0 whitespace-nowrap">
-              {currentChar}
-            </span>
+            <span data-char={currentChar} className="absolute top-0 left-0 whitespace-nowrap before:content-[attr(data-char)]" />
           </span>
         );
       })}

@@ -14,18 +14,22 @@ const COLORS = [
 
 let colorIndex = 0;
 
-export default function GlitchText({ text }: { text: string }) {
+/**
+ * Letters that light up under the mouse. A heading made of several layers needs its text only once,
+ * so the extra layers are "decorative": CSS draws their letters, and the page's text does not repeat.
+ */
+export default function GlitchText({ text, decorative = false }: { text: string; decorative?: boolean }) {
   const parts = text.split("");
   return (
     <>
       {parts.map((char, index) => (
-        <HoverChar key={index} char={char} />
+        <HoverChar key={index} char={char === " " ? "\u00A0" : char} decorative={decorative} />
       ))}
     </>
   );
 }
 
-function HoverChar({ char }: { char: string }) {
+function HoverChar({ char, decorative }: { char: string; decorative: boolean }) {
   const [color, setColor] = useState<string | undefined>(undefined);
   const timeoutRef = useRef<NodeJS.Timeout | null>(null);
   const lastHoverRef = useRef<number>(0);
@@ -71,9 +75,10 @@ function HoverChar({ char }: { char: string }) {
         // Instant color change on hover, smooth 0.1s transition when the JS timer clears it
         transition: color ? "none" : "color 0.1s ease",
       }}
-      className="relative z-10"
+      data-char={decorative ? char : undefined}
+      className={`relative z-10 ${decorative ? "before:content-[attr(data-char)]" : ""}`}
     >
-      {char === " " ? "\u00A0" : char}
+      {decorative ? null : char}
     </span>
   );
 }

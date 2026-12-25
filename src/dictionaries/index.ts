@@ -1,5 +1,10 @@
 import en from "./en.json";
 
+export interface ProjectImage {
+  src: string;
+  alt: string;
+}
+
 export interface Project {
   id: string;
   featured?: boolean;
@@ -17,7 +22,7 @@ export interface Project {
   /** The working site, when there is one. "demo" is where to read more. */
   live?: string;
   demo: string;
-  images: string[];
+  images: ProjectImage[];
 }
 
 /** The shape of en.json, the only place site text lives. */
