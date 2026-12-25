@@ -1161,11 +1161,11 @@ export function createCarousel(mount, callbacks = {}) {
       });
       lensUniforms.uBlueColor.value.set("#3b82f6");
     } else if (isEmber) {
-      renderer.setClearColor(0x1a1716, 1);
+      renderer.setClearColor(0x12181f, 1);
       pool.forEach((p) => {
-        if (!p.bound) p.mat.color.set(0x2d1a18);
+        if (!p.bound) p.mat.color.set(0x1b2a38);
       });
-      lensUniforms.uBlueColor.value.set("#ff4f00");
+      lensUniforms.uBlueColor.value.set("#38BDF8");
     } else {
       renderer.setClearColor(0x000000, 1);
       pool.forEach((p) => {

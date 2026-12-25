@@ -359,13 +359,13 @@ export default function NotFoundGame({ dict: t }: { dict: Dictionary["notFound"]
       // Draw Laser or Charge Aura
       if (laserRef.current.active) {
         const laserWidth = 4;
-        ctx.fillStyle = isEmber ? "#FF4F00" : (isNeumorphic ? "#1e293b" : "#000000");
+        ctx.fillStyle = isEmber ? "#38BDF8" : (isNeumorphic ? "#1e293b" : "#000000");
         // Flicker effect
         const flickerWidth = laserWidth + (Math.random() * 2 - 1);
         ctx.fillRect((p.x + p.width / 2 - flickerWidth / 2) * scaleX, 0, flickerWidth * scaleX, p.y * scaleY);
       } else if (time - p.lastShoot >= 2000) {
         // Charging Aura
-        ctx.fillStyle = isEmber ? "rgba(255, 79, 0, 0.4)" : "rgba(0, 0, 0, 0.2)";
+        ctx.fillStyle = isEmber ? "rgba(56, 189, 248, 0.4)" : "rgba(0, 0, 0, 0.2)";
         ctx.fillRect((p.x - 2) * scaleX, (p.y - 2) * scaleY, (p.width + 4) * scaleX, (p.height + 4) * scaleY);
       }
 
@@ -376,7 +376,7 @@ export default function NotFoundGame({ dict: t }: { dict: Dictionary["notFound"]
       });
 
       // Player
-      ctx.fillStyle = isEmber ? "#FF4F00" : (isNeumorphic ? "#1e293b" : "#000000");
+      ctx.fillStyle = isEmber ? "#38BDF8" : (isNeumorphic ? "#1e293b" : "#000000");
       ctx.fillRect(p.x * scaleX, p.y * scaleY, p.width * scaleX, p.height * scaleY);
       
       // Shield Aura

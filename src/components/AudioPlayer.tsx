@@ -122,7 +122,7 @@ export default function AudioPlayer({ dict }: { dict: Dictionary["about"]["playe
     const isEmber = document.documentElement.classList.contains("theme-color");
     
     if (isEmber) {
-      ctx.fillStyle = "#FF4F00";
+      ctx.fillStyle = "#38BDF8";
     } else if (isNeumorphic) {
       ctx.fillStyle = "#8c9bb0";
       ctx.shadowColor = "rgba(163, 177, 198, 0.5)";

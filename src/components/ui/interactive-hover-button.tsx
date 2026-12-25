@@ -59,10 +59,10 @@ export function InteractiveHoverButton({
     borderRadiusClass = "rounded-full";
     dotRoundingClass = "rounded-full";
   } else if (theme === "ember") {
-    baseClass = "group bg-transparent text-[#1A1716] border-4 border-[#1A1716] data-[hover=true]:bg-[#1A1716] data-[hover=true]:text-[#FF4F00] data-[hover=true]:border-[#1A1716] active:bg-[#1A1716] active:text-[#FF4F00] active:border-[#1A1716]";
-    dotClass = "bg-[#1A1716]";
-    textClass = "text-[#1A1716] group-data-[hover=true]:text-[#FF4F00] group-active:text-[#FF4F00] group-active:transition-none";
-    arrowClass = "text-[#FF4F00]";
+    baseClass = "group bg-transparent text-[#12181F] border-4 border-[#12181F] data-[hover=true]:bg-[#12181F] data-[hover=true]:text-[#38BDF8] data-[hover=true]:border-[#12181F] active:bg-[#12181F] active:text-[#38BDF8] active:border-[#12181F]";
+    dotClass = "bg-[#12181F]";
+    textClass = "text-[#12181F] group-data-[hover=true]:text-[#38BDF8] group-active:text-[#38BDF8] group-active:transition-none";
+    arrowClass = "text-[#38BDF8]";
     borderRadiusClass = "rounded-none";
     dotRoundingClass = "rounded-none";
   } else {

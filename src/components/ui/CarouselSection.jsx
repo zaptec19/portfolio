@@ -159,26 +159,26 @@ const CarouselSection = ({ footer }) => {
   const focusButtonStyle = isNeumorphic
     ? "bg-[#e0e5ec] text-[#111827] border-2 border-[#a3b1c6] shadow-[6px_6px_12px_rgba(163,177,198,0.6),_-6px_-6px_12px_rgba(255,255,255,0.5)] hover:bg-[#d1d9e6] active:shadow-[inset_4px_4px_8px_rgba(163,177,198,0.6),_inset_-4px_-4px_8px_rgba(255,255,255,0.5)]"
     : isEmber
-    ? "bg-[#1A1716] text-[#FF4F00] border-3 sm:border-4 border-[#FF4F00] shadow-[4px_4px_0px_0px_#FF4F00] hover:bg-[#FF4F00] hover:text-[#1A1716] hover:translate-x-0.5 hover:translate-y-0.5 hover:shadow-[2px_2px_0px_0px_#FF4F00] active:translate-x-1 active:translate-y-1 active:shadow-none"
+    ? "bg-[#12181F] text-[#38BDF8] border-3 sm:border-4 border-[#38BDF8] shadow-[4px_4px_0px_0px_#38BDF8] hover:bg-[#38BDF8] hover:text-[#12181F] hover:translate-x-0.5 hover:translate-y-0.5 hover:shadow-[2px_2px_0px_0px_#38BDF8] active:translate-x-1 active:translate-y-1 active:shadow-none"
     : "bg-white text-black border-3 sm:border-4 border-black shadow-[4px_4px_0px_0px_#ffffff] hover:bg-black hover:text-white hover:border-white hover:translate-x-0.5 hover:translate-y-0.5 hover:shadow-[2px_2px_0px_0px_#ffffff] active:translate-x-1 active:translate-y-1 active:shadow-none";
 
   const controlBadgeStyle = isNeumorphic
     ? "border border-[#a3b1c6] bg-[#e0e5ec] text-[#374151] shadow-[2px_2px_4px_rgba(163,177,198,0.6),_-2px_-2px_4px_rgba(255,255,255,0.5)]"
     : isEmber
-    ? "border border-[#FF4F00] bg-[#1A1716] text-[#FF4F00] shadow-[2px_2px_0px_#FF4F00]"
+    ? "border border-[#38BDF8] bg-[#12181F] text-[#38BDF8] shadow-[2px_2px_0px_#38BDF8]"
     : "border border-white/40 bg-zinc-900/90 text-white";
 
   return (
     <div
       ref={mountRef}
       className={`h-screen min-h-[700px] relative w-screen touch-pan-y select-none overflow-hidden transition-colors duration-300 ${
-        isNeumorphic ? "bg-[#e0e5ec]" : isEmber ? "bg-[#1A1716]" : "bg-black"
+        isNeumorphic ? "bg-[#e0e5ec]" : isEmber ? "bg-[#12181F]" : "bg-black"
       }`}
     >
       <div
         ref={topTextRef}
         className={`absolute px-4 left-1/2 -translate-x-1/2 w-[92vw] max-w-4xl text-center z-20 pointer-events-none ${
-          isNeumorphic ? "text-[#1f2937]" : isEmber ? "text-[#FF4F00]" : "text-white"
+          isNeumorphic ? "text-[#1f2937]" : isEmber ? "text-[#38BDF8]" : "text-white"
         }`}
         style={{
           // Always sits just above the photo, whatever the screen height
@@ -188,12 +188,12 @@ const CarouselSection = ({ footer }) => {
       >
         <div className="flex flex-col items-center justify-center text-center">
           <p className={`text-center text-2xl sm:text-4xl font-black uppercase tracking-tight leading-none break-words max-w-full ${
-            isNeumorphic ? "text-[#111827]" : isEmber ? "text-[#FF4F00]" : "text-white"
+            isNeumorphic ? "text-[#111827]" : isEmber ? "text-[#38BDF8]" : "text-white"
           }`}>
             {PROJECTS[active].brand}
           </p>
           <p className={`text-center text-sm sm:text-lg font-bold mt-2 break-words max-w-2xl mx-auto leading-tight ${
-            isNeumorphic ? "text-[#374151]" : isEmber ? "text-[#FF4F00]" : "text-white/90"
+            isNeumorphic ? "text-[#374151]" : isEmber ? "text-[#38BDF8]" : "text-white/90"
           }`}>
             {PROJECTS[active].desc}
           </p>
@@ -203,12 +203,12 @@ const CarouselSection = ({ footer }) => {
       <div
         ref={counterRef}
         className={`absolute px-4 left-1/2 bottom-[16%] text-center whitespace-nowrap z-20 ${
-          isNeumorphic ? "text-[#1f2937]" : isEmber ? "text-[#FF4F00]" : "text-white"
+          isNeumorphic ? "text-[#1f2937]" : isEmber ? "text-[#38BDF8]" : "text-white"
         }`}
         style={ENTRY.enabled ? { opacity: 0, visibility: "hidden" } : undefined}
       >
         <p className={`text-center text-base font-bold tracking-widest drop-shadow-md ${
-          isNeumorphic ? "text-[#111827]" : isEmber ? "text-[#FF4F00]" : "text-white"
+          isNeumorphic ? "text-[#111827]" : isEmber ? "text-[#38BDF8]" : "text-white"
         }`}>
           {String(active + 1).padStart(2, "0")}/
           {String(PROJECTS.length).padStart(2, "0")}
@@ -216,7 +216,7 @@ const CarouselSection = ({ footer }) => {
 
         {/* Desktop Controls Guide */}
         <div className={`mt-2 hidden sm:flex items-center justify-center gap-1.5 text-xs font-mono font-bold uppercase tracking-wider ${
-          isNeumorphic ? "text-[#4b5563]" : isEmber ? "text-[#FF4F00]" : "text-white/90"
+          isNeumorphic ? "text-[#4b5563]" : isEmber ? "text-[#38BDF8]" : "text-white/90"
         }`}>
           <span className={`px-1.5 py-0.5 shadow-xs ${controlBadgeStyle}`}>← / →</span>
           <span className={`px-1.5 py-0.5 shadow-xs ${controlBadgeStyle}`}>A / D</span>
@@ -228,7 +228,7 @@ const CarouselSection = ({ footer }) => {
 
         {/* Mobile Controls Guide */}
         <div className={`mt-2 sm:hidden flex items-center justify-center gap-2 text-[10px] font-mono font-bold uppercase tracking-wider ${
-          isNeumorphic ? "text-[#4b5563]" : isEmber ? "text-[#FF4F00]" : "text-white/90"
+          isNeumorphic ? "text-[#4b5563]" : isEmber ? "text-[#38BDF8]" : "text-white/90"
         }`}>
           <span className={`px-2 py-0.5 shadow-xs ${controlBadgeStyle}`}>{t.swipe}</span>
           <span className="opacity-40">•</span>

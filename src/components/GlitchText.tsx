@@ -5,7 +5,7 @@ import { useState, useRef, useEffect } from "react";
 
 // Premium Brutalist / Cyberpunk Palette (high-contrast on both white and black backgrounds)
 const COLORS = [
-  "#FF4F00", // Fiery Orange (Matches Ember Theme)
+  "#38BDF8", // Light blue (Matches Ember Theme)
   "#00B0FF", // Vivid Electric Blue
   "#00E676", // Toxic/Neon Green
   "#BD00FF", // Synthwave Purple

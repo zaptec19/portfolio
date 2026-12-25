@@ -405,14 +405,14 @@ html.invert-theme img {
   filter: invert(1) hue-rotate(180deg);
 }
 
-/* --- THEME 3: THE EMBER (WARM CHARCOAL & FIERY ORANGE) --- */
+/* --- THEME 3: THE EMBER (COOL CHARCOAL & LIGHT BLUE) --- */
 
 html.theme-color,
 html.theme-color body {
-  background-color: #1A1716 !important;
-  /* Deep, soft warm charcoal */
-  color: #FF4F00 !important;
-  /* Pure Fiery Orange */
+  background-color: #12181F !important;
+  /* Deep, soft cool charcoal */
+  color: #38BDF8 !important;
+  /* Light blue */
   background-image: radial-gradient(#000000 1px, transparent 0) !important;
   background-position: calc(50% - 20px) calc(50% - 20px) !important;
   background-size: 40px 40px !important;
@@ -421,44 +421,44 @@ html.theme-color body {
 /* Intercept and overwrite all hardcoded 'white' backgrounds */
 html.theme-color .bg-white,
 html.theme-color [class*="hover:bg-white"]:hover {
-  background-color: #1A1716 !important;
+  background-color: #12181F !important;
 }
 
 /* Intercept and overwrite all hardcoded 'black' backgrounds */
 html.theme-color .bg-black,
 html.theme-color [class*="hover:bg-black"]:hover {
-  background-color: #FF4F00 !important;
+  background-color: #38BDF8 !important;
 }
 
 /* Intercept all white text */
 html.theme-color .text-white,
 html.theme-color [class*="hover:text-white"]:hover {
-  color: #1A1716 !important;
+  color: #12181F !important;
 }
 
 /* Intercept all black text */
 html.theme-color .text-black,
 html.theme-color [class*="hover:text-black"]:hover {
-  color: #FF4F00 !important;
+  color: #38BDF8 !important;
 }
 
 /* Intercept all black borders */
 html.theme-color .border-black,
 html.theme-color [class*="hover:border-black"]:hover {
-  border-color: #FF4F00 !important;
+  border-color: #38BDF8 !important;
 }
 
 /* Specific override for Navbar container border in Ember theme to match button borders (Charcoal) */
 html.theme-color nav > div.border-black,
 html.theme-color nav .logo-link.border-black,
 html.theme-color nav button.border-black {
-  border-color: #1A1716 !important;
+  border-color: #12181F !important;
 }
 
 /* Intercept all white borders */
 html.theme-color .border-white,
 html.theme-color [class*="hover:border-white"]:hover {
-  border-color: #1A1716 !important;
+  border-color: #12181F !important;
 }
 
 /* Intercept all black shadows */
@@ -467,7 +467,7 @@ html.theme-color .brutalist-container,
 html.theme-color .brutalist-shadow-static,
 html.theme-color .shadow-\[8px_8px_0px_\#000\],
 html.theme-color .shadow-\[8px_8px_0px_0px_\#000000\] {
-  box-shadow: 8px 8px 0px 0px #FF4F00 !important;
+  box-shadow: 8px 8px 0px 0px #38BDF8 !important;
 }
 
 /* Specific override for Navbar shadows in Ember theme to match button shadows */
@@ -478,7 +478,7 @@ html.theme-color nav .brutalist-shadow-static {
 html.theme-color .brutalist-shadow:hover,
 html.theme-color .brutalist-container:hover,
 html.theme-color .hover\:shadow-\[4px_4px_0px_\#000\]:hover {
-  box-shadow: 4px 4px 0px 0px #FF4F00 !important;
+  box-shadow: 4px 4px 0px 0px #38BDF8 !important;
 }
 
 html.theme-color .active\:shadow-none:active,
@@ -488,21 +488,21 @@ html.theme-color .hover\:shadow-none:hover {
 
 /* Fix CTA Quote and Hero Subtitle Backdrop Glass Effect in Ember Theme */
 html.theme-color .quote-backdrop {
-  background-color: #1A1716 !important;
-  border: 4px solid #FF4F00 !important;
-  box-shadow: 8px 8px 0px 0px #FF4F00 !important;
-  color: #FF4F00 !important;
+  background-color: #12181F !important;
+  border: 4px solid #38BDF8 !important;
+  box-shadow: 8px 8px 0px 0px #38BDF8 !important;
+  color: #38BDF8 !important;
 }
 
 html.theme-color .quote-backdrop,
 html.theme-color .quote-backdrop blockquote,
 html.theme-color .quote-backdrop span {
-  color: #FF4F00 !important;
+  color: #38BDF8 !important;
 }
 
 html.theme-color .hero-subtitle-backdrop {
-  background-color: rgba(255, 79, 0, 0.1) !important;
-  border-color: rgba(255, 79, 0, 0.4) !important;
+  background-color: rgba(56, 189, 248, 0.1) !important;
+  border-color: rgba(56, 189, 248, 0.4) !important;
   box-shadow: none !important;
 }
 
@@ -510,25 +510,25 @@ html.theme-color .hero-subtitle-backdrop {
 /* 1. Project Cards Action Links (Repo & Live Demo) */
 html.theme-color .project-card a,
 html.theme-color [class*="project-card"] a {
-  border-color: #FF4F00 !important;
-  color: #FF4F00 !important;
-  background-color: #1A1716 !important;
+  border-color: #38BDF8 !important;
+  color: #38BDF8 !important;
+  background-color: #12181F !important;
   transition: all 0.3s ease !important;
 }
 
 html.theme-color .project-card a:hover,
 html.theme-color [class*="project-card"] a:hover {
-  background-color: #FF4F00 !important;
-  color: #1A1716 !important;
-  border-color: #FF4F00 !important;
+  background-color: #38BDF8 !important;
+  color: #12181F !important;
+  border-color: #38BDF8 !important;
 }
 
 /* 2. Education Box in Ember Theme */
 html.theme-color section.brutalist-container-dark {
-  background-color: #1A1716 !important;
-  border-color: #FF4F00 !important;
-  box-shadow: 8px 8px 0px 0px #FF4F00 !important;
-  color: #FF4F00 !important;
+  background-color: #12181F !important;
+  border-color: #38BDF8 !important;
+  box-shadow: 8px 8px 0px 0px #38BDF8 !important;
+  color: #38BDF8 !important;
 }
 
 /* Degree line: same white as the university name above it */
@@ -538,7 +538,7 @@ html.theme-color section.education-card.brutalist-container-dark p.education-deg
 
 /* Education box: same press-in hover as the Experience box beside it */
 html.theme-color section.education-card.brutalist-container-dark:hover {
-  box-shadow: 4px 4px 0px 0px #FF4F00 !important;
+  box-shadow: 4px 4px 0px 0px #38BDF8 !important;
 }
 
 html.theme-color section.brutalist-container-dark h2 {
@@ -546,15 +546,15 @@ html.theme-color section.brutalist-container-dark h2 {
 }
 
 html.theme-color section.brutalist-container-dark p {
-  color: #FF4F00 !important;
+  color: #38BDF8 !important;
 }
 
 /* 3. Ready to Build CTA Card in Ember Theme */
 html.theme-color .static-card-container.brutalist-container-dark {
-  background-color: #1A1716 !important;
-  border: 6px solid #FF4F00 !important;
-  box-shadow: 8px 8px 0px 0px #FF4F00 !important;
-  color: #FF4F00 !important;
+  background-color: #12181F !important;
+  border: 6px solid #38BDF8 !important;
+  box-shadow: 8px 8px 0px 0px #38BDF8 !important;
+  color: #38BDF8 !important;
 }
 
 html.theme-color .static-card-container.brutalist-container-dark h2 {
@@ -562,58 +562,69 @@ html.theme-color .static-card-container.brutalist-container-dark h2 {
 }
 
 html.theme-color .static-card-container.brutalist-container-dark p {
-  color: #FF4F00 !important;
+  color: #38BDF8 !important;
 }
 
 /* 4. Skills Section Keycaps & Category Icons in Ember Theme */
 html.theme-color [class*="group"] div.border-white.bg-white\/10,
 html.theme-color div.border-white.bg-white\/10 {
-  border-color: #FF4F00 !important;
-  color: #FF4F00 !important;
-  background-color: rgba(255, 79, 0, 0.15) !important;
+  border-color: #38BDF8 !important;
+  color: #38BDF8 !important;
+  background-color: rgba(56, 189, 248, 0.15) !important;
 }
 
 html.theme-color [class*="group"] div.border-white.bg-white\/10 svg,
 html.theme-color div.border-white.bg-white\/10 svg {
-  color: #FF4F00 !important;
-  stroke: #FF4F00 !important;
+  color: #38BDF8 !important;
+  stroke: #38BDF8 !important;
 }
 
 html.theme-color .group\/keycap,
 html.theme-color a.group\/keycap {
-  border-color: #FF4F00 !important;
-  background-color: #1A1716 !important;
-  color: #FF4F00 !important;
+  border-color: #38BDF8 !important;
+  background-color: #12181F !important;
+  color: #38BDF8 !important;
 }
 
 html.theme-color .group\/keycap span,
 html.theme-color a.group\/keycap span {
-  color: #FF4F00 !important;
+  color: #38BDF8 !important;
 }
 
 html.theme-color .group\/keycap:hover,
 html.theme-color a.group\/keycap:hover {
-  background-color: #FF4F00 !important;
-  border-color: #FF4F00 !important;
-  color: #1A1716 !important;
+  background-color: #38BDF8 !important;
+  border-color: #38BDF8 !important;
+  color: #12181F !important;
 }
 
 html.theme-color .group\/keycap:hover span,
 html.theme-color a.group\/keycap:hover span {
-  color: #1A1716 !important;
+  color: #12181F !important;
 }
 
 /* 5. Footer Overlay & Carousel Footer Back-To-Top in Ember Theme */
 html.theme-color footer a[href="#"],
 html.theme-color footer button {
-  color: #FF4F00 !important;
-  border-color: #FF4F00 !important;
+  color: #38BDF8 !important;
+  border-color: #38BDF8 !important;
 }
 
 html.theme-color footer a[href="#"]:hover,
 html.theme-color footer button:hover {
-  background-color: #FF4F00 !important;
-  color: #1A1716 !important;
+  background-color: #38BDF8 !important;
+  color: #12181F !important;
+}
+
+/* Home and CV footer sits on light blue, so its link is charcoal */
+html.theme-color footer.bg-black a[href="#"] {
+  color: #12181F !important;
+  border-color: #12181F !important;
+}
+
+html.theme-color footer.bg-black a[href="#"]:hover {
+  background-color: #12181F !important;
+  color: #38BDF8 !important;
 }
 
 html.theme-neumorphic .hero-subtitle-backdrop {
@@ -637,19 +648,20 @@ html.theme-neumorphic .hero-subtitle-backdrop {
   background: rgba(156, 163, 175, 0.8);
 }
 
-/* Ensure the first name becomes highly readable pure white on hover */
-html.theme-color .hero-first-name.text-white {
-  color: #FFFFFF !important;
+/* Hero name and intro: charcoal, because white is unreadable on light blue */
+html.theme-color .hero-first-name.text-white,
+html.theme-color .hero-subtitle-backdrop {
+  color: #12181F !important;
 }
 
-/* Ensure placeholders inherit the correct Fiery Orange in Ember Theme */
+/* Ensure placeholders inherit the correct light blue in Ember Theme */
 html.theme-color ::placeholder {
-  color: rgba(255, 79, 0, 0.6) !important;
+  color: rgba(56, 189, 248, 0.6) !important;
 }
 
 /* Refactor ugly white shadow on Contact Form card */
 html.theme-color #contact form {
-  box-shadow: 8px 8px 0 0 #FF4F00 !important;
+  box-shadow: 8px 8px 0 0 #38BDF8 !important;
 }
 
 /* Style error validation classes inside Ember Theme */
@@ -666,14 +678,30 @@ html.theme-color .text-red-600 {
   color: #FF3F1A !important;              /* Readable fiery red-orange labels */
 }
 
-/* Shift the muted zinc colors into a darker rust/burnt orange to stay readable */
-html.theme-color [class*="text-zinc"] {
-  color: #B33D00 !important;
+/* Shift the muted zinc colors: navy on light blue, pale blue inside charcoal cards */
+html.theme-color [class*="text-zinc"],
+html.theme-color .bg-white .bg-black [class*="text-zinc"] {
+  color: #0F3347 !important;
+}
+
+html.theme-color .bg-white [class*="text-zinc"],
+html.theme-color .brutalist-container-dark [class*="text-zinc"],
+html.theme-color .project-card-modal [class*="text-zinc"] {
+  color: #8CC3DF !important;
+}
+
+/* Project tags and image placeholders keep a near-black box, so their text is blue */
+html.theme-color .bg-zinc-900.text-white {
+  color: #38BDF8 !important;
+}
+
+html.theme-color .bg-zinc-900 [class*="text-zinc"] {
+  color: #8CC3DF !important;
 }
 
 /* Ensure zinc text inside hovered cards flips to charcoal for contrast */
 html.theme-color [class*="hover:bg-black"]:hover [class*="text-zinc"] {
-  color: #1A1716 !important;
+  color: #12181F !important;
 }
 
 /* Double-invert the images back to normal */
@@ -736,25 +764,25 @@ html.invert-theme body.is-scrolling-drag #brutalist-scrollbar-thumb {
   }
 }
 
-/* Ember theme (Warm Charcoal + Fiery Orange accent) */
+/* Ember theme (Cool Charcoal + Light Blue accent) */
 html.theme-color #brutalist-scrollbar-thumb {
-  background-color: #1A1716 !important;
-  border: 2px solid #FF4F00 !important;
+  background-color: #12181F !important;
+  border: 2px solid #38BDF8 !important;
   box-shadow: none !important;
   border-radius: 0px !important;
 }
 
 html.theme-color #brutalist-scrollbar-track:hover #brutalist-scrollbar-thumb,
 html.theme-color #brutalist-scrollbar-thumb:hover {
-  background-color: #FF4F00 !important;
-  border-color: #1A1716 !important;
+  background-color: #38BDF8 !important;
+  border-color: #12181F !important;
 }
 
 html.theme-color #brutalist-scrollbar-track:active #brutalist-scrollbar-thumb,
 html.theme-color #brutalist-scrollbar-thumb:active,
 html.theme-color body.is-scrolling-drag #brutalist-scrollbar-thumb {
   background-color: #ffffff !important;
-  border-color: #FF4F00 !important;
+  border-color: #38BDF8 !important;
 }
 
 /* Neumorphic theme (Dark Slate pill) */
@@ -803,18 +831,18 @@ body.is-scrolling-drag * {
 
 /* Ember Theme Toast styling */
 html.theme-color #toast-notification {
-  background-color: #1A1716 !important;
-  border-color: #FF4F00 !important;
-  color: #FF4F00 !important;
-  box-shadow: 4px 4px 0px #FF4F00 !important;
+  background-color: #12181F !important;
+  border-color: #38BDF8 !important;
+  color: #38BDF8 !important;
+  box-shadow: 4px 4px 0px #38BDF8 !important;
 }
 
 html.theme-color #toast-notification button {
-  color: #FF4F00 !important;
+  color: #38BDF8 !important;
 }
 
 html.theme-color #toast-notification button:hover {
-  color: #ff854d !important;
+  color: #BAE6FD !important;
 }
 
 
@@ -1371,11 +1399,11 @@ html.theme-neumorphic .audio-player-container:hover + .audio-visualizer-canvas {
 
 /* Ember Theme */
 html.theme-color .audio-progress-track {
-  background-color: #1A1716 !important;
-  border: 1px solid #FF4F00 !important;
+  background-color: #12181F !important;
+  border: 1px solid #38BDF8 !important;
 }
 html.theme-color .audio-progress-fill {
-  background-color: #FF4F00 !important;
+  background-color: #38BDF8 !important;
 }
 
 /* ── Tooltip Custom Theme Styling ────────────────────────── */
@@ -1397,10 +1425,10 @@ html.theme-color .audio-progress-fill {
 
 /* Ember Theme */
 html.theme-color .tooltip-popup {
-  background-color: #1A1716 !important;
-  color: #FF4F00 !important;
-  border-color: #FF4F00 !important;
-  box-shadow: 4px 4px 0px 0px #FF4F00 !important;
+  background-color: #12181F !important;
+  color: #38BDF8 !important;
+  border-color: #38BDF8 !important;
+  box-shadow: 4px 4px 0px 0px #38BDF8 !important;
 }
 
 /* Neumorphic Theme */
@@ -1436,15 +1464,15 @@ html[data-magicui-theme-vt="active"]::view-transition-new(root) {
    --- LOCATION MAP TOOLTIP THEME OVERRIDES ---
 ========================================= */
 
-/* Ember theme: orange borders, dark bg */
+/* Ember theme: light blue borders, dark bg */
 html.theme-color .location-map-tooltip {
-  background-color: #1A1716 !important;
-  border-color: #FF4F00 !important;
-  box-shadow: 6px 6px 0px #FF4F00 !important;
-  color: #FF4F00 !important;
+  background-color: #12181F !important;
+  border-color: #38BDF8 !important;
+  box-shadow: 6px 6px 0px #38BDF8 !important;
+  color: #38BDF8 !important;
 }
 html.theme-color .location-map-tooltip span.border-b-4 {
-  border-color: #FF4F00 !important;
+  border-color: #38BDF8 !important;
 }
 
 /* Neumorphic theme: soft shadows, no hard borders */
@@ -2102,7 +2130,7 @@ html.dot-cursor #brutalist-scrollbar-thumb {
   opacity: 0;
   /* Soften what is behind the dot, flip it, then push it to pure black or white.
      On an edge each half takes its own colour, so the dot never disappears.
-     The brightness step makes mid tones such as the Ember orange count as light. */
+     The brightness step makes mid tones such as the Ember light blue count as light. */
   -webkit-backdrop-filter: blur(3px) grayscale(1) brightness(1.17) invert(1) contrast(1000);
   backdrop-filter: blur(3px) grayscale(1) brightness(1.17) invert(1) contrast(1000);
   transition:

@@ -78,8 +78,8 @@ export default function Footer3D({ isInView, isEmber, isNeumorphic }: FooterArtP
       let gridAlpha = 0.14;
 
       if (isEmber) {
-        primaryColor = "255, 79, 0";
-        accentColor = "255, 140, 0";
+        primaryColor = "56, 189, 248";
+        accentColor = "14, 165, 233";
         gridAlpha = 0.22;
       } else if (isNeumorphic) {
         primaryColor = "55, 65, 81";

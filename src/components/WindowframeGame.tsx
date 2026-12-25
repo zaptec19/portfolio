@@ -370,7 +370,7 @@ export default function WindowframeGame({ dict: t }: { dict: Dictionary["notFoun
       ctx.strokeRect(lvl.exit.x, lvl.exit.y, lvl.exit.w, lvl.exit.h);
 
       // Player
-      ctx.fillStyle = isEmber ? "#FF4F00" : "#000000";
+      ctx.fillStyle = isEmber ? "#38BDF8" : "#000000";
       ctx.fillRect(s.player.x, s.player.y, s.player.w, s.player.h);
 
       // Stakes
