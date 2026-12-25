@@ -34,9 +34,9 @@ export default function CTA({ dict }: { dict: Dictionary["cta"] }) {
 
   return (
     // Stacked (below xl), the top padding and gap are set so the quote sits roughly midway
-    // between the project cards and the box, with the box a touch closer. Side by side, the section fills the screen and centres.
+    // between the project cards and the box, with the box a touch closer. Side by side, the section is about three quarters of the screen and centres.
     <section
-      className={`relative w-full xl:min-h-[100dvh] flex flex-col items-center justify-center pt-[1.7rem] md:pt-8 lg:pt-[2.4rem] xl:pt-[4.6rem] pb-16 px-6 md:px-12 lg:px-24 overflow-hidden border-t-8 border-b-8 border-black transition-colors duration-300 ${
+      className={`relative w-full xl:min-h-[74dvh] flex flex-col items-center justify-center pt-[1.7rem] md:pt-8 lg:pt-[2.4rem] xl:pt-12 pb-16 xl:pb-10 px-6 md:px-12 lg:px-24 overflow-hidden border-t-8 border-b-8 border-black transition-colors duration-300 ${
         isNeumorphic ? "bg-white text-black" : "bg-black text-white"
       }`}
     >
