@@ -10,7 +10,6 @@ export interface MenuItem {
   ariaLabel?: string;
   onClick?: (e: React.MouseEvent<HTMLAnchorElement>) => void;
   external?: boolean;
-  download?: boolean;
 }
 
 export interface SocialItem {
@@ -296,7 +295,7 @@ export const StaggeredMenu: React.FC<StaggeredMenuProps> = ({
           <ul className="sm-panel-list" role="list" data-numbering={displayItemNumbering || undefined}>
             {items.map((it, idx) => (
                 <li className="sm-panel-itemWrap" key={idx}>
-                  {it.external || it.download ? (
+                  {it.external ? (
                     <a 
                       className="sm-panel-item" 
                       href={it.link || '#'} 
@@ -308,7 +307,6 @@ export const StaggeredMenu: React.FC<StaggeredMenuProps> = ({
                       }} 
                       aria-label={it.ariaLabel} 
                       data-index={idx + 1}
-                      download={it.download || undefined}
                       target={it.external ? "_blank" : undefined}
                       rel={it.external ? "noopener noreferrer" : undefined}
                     >

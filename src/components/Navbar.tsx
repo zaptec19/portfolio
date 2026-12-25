@@ -20,19 +20,16 @@ export default function Navbar({
   contact,
   logo,
   empty,
-  cvFile,
 }: {
   dict: Dictionary["nav"];
   contact: Dictionary["contact"];
   logo: string;
   empty: string;
-  cvFile: string;
 }) {
   const [isOpen, setIsOpen] = useState(false);
   const pathname = usePathname();
   const router = useRouter();
 
-  const cvHref = cvFile || "/cv";
   const [activeHash, setActiveHash] = useState("");
   const navRef = useRef<HTMLElement>(null);
   const [isVisible, setIsVisible] = useState(true);
@@ -287,10 +284,8 @@ export default function Navbar({
               <span className="relative z-10">{dict.work}</span>
             </Link>
 
-            {/* Downloads cv.file from en.json, or opens the CV page while that is empty */}
-            <a
-              href={cvHref}
-              download={cvFile ? true : undefined}
+            <Link
+              href="/cv"
               className={`relative group overflow-hidden isolate flex items-center text-lg font-bold uppercase px-4 border-2 transition-all ${pathname === "/cv"
                 ? 'bg-black text-white border-black'
                 : 'border-transparent hover:border-black hover:bg-black hover:text-white active:border-black active:bg-black active:text-white'
@@ -301,7 +296,7 @@ export default function Navbar({
                 {dict.getCV}
                 <Download size={20} />
               </span>
-            </a>
+            </Link>
 
             <HoverCard>
               <HoverCardTrigger asChild>
@@ -362,8 +357,8 @@ export default function Navbar({
                   <Download size="1em" />
                 </span>
               ),
-              link: cvHref,
-              download: Boolean(cvFile)
+              link: "/cv",
+              onClick: () => setIsOpen(false)
             },
             {
               label: dict.contact,

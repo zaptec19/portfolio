@@ -55,7 +55,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
         <GhostInTheMachine dict={dict.easterEgg} />
         <CursorDot />
         <AnimationProvider initialReaderMode={readerMode}>
-          <Navbar dict={dict.nav} contact={dict.contact} logo={dict.site.logo} empty={dict.site.empty} cvFile={dict.cv.file} />
+          <Navbar dict={dict.nav} contact={dict.contact} logo={dict.site.logo} empty={dict.site.empty} />
           <LenisProvider>
             <ReaderModeWrapper dict={dict}>{children}</ReaderModeWrapper>
           </LenisProvider>
