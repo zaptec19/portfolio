@@ -14,7 +14,7 @@ export default function CvClient({ dict, footerDict, empty }: { dict: Dictionary
   const fileName = pdfUrl?.split("/").pop() ?? empty;
 
   return (
-    <main className={`relative min-h-screen flex flex-col justify-between pt-6 sm:pt-10 px-4 sm:px-8 md:px-12 lg:px-20 transition-colors duration-300 ${
+    <main className={`relative min-h-screen flex flex-col justify-between pt-24 sm:pt-28 px-4 sm:px-8 md:px-12 lg:px-20 transition-colors duration-300 ${
       isNeumorphic ? "bg-[#e0e5ec] text-[#1e293b]" : "bg-black text-white"
     }`}>
       {/* Background Blueprint Grid Matrix */}
@@ -64,7 +64,7 @@ export default function CvClient({ dict, footerDict, empty }: { dict: Dictionary
         </div>
 
         {/* Header Title Section */}
-        <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 border-b-4 pb-6 transition-colors duration-300 border-current">
+        <div className="flex flex-col xl:flex-row xl:items-end justify-between gap-4 border-b-4 pb-6 transition-colors duration-300 border-current">
           <div>
             <div className="flex items-center gap-3 mb-2">
               <span className={`px-2.5 py-0.5 text-xs font-black uppercase tracking-widest ${
