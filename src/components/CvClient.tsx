@@ -150,7 +150,7 @@ export default function CvClient({ dict, footerDict, empty }: { dict: Dictionary
                   {fileName}
                 </span>
               </div>
-              <span className="text-[10px] font-mono uppercase font-bold tracking-widest opacity-80">
+              <span className="hidden sm:inline text-[10px] font-mono uppercase font-bold tracking-widest opacity-80">
                 {dict.viewerLabel}
               </span>
             </div>

@@ -628,9 +628,9 @@
     }
   },
   "cv": {
-    "file": "",
-    "preview": "",
-    "sizeLabel": "1200 x 630 OG Ready",
+    "file": "/Vishwa_Sahay_CV.pdf",
+    "preview": "/images/cv-preview.webp",
+    "sizeLabel": "1 page",
     "title": "Curriculum Vitae",
     "subtitle": "Computer Science & Design",
     "returnHome": "Return to Portfolio",
