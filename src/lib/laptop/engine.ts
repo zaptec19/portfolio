@@ -31,6 +31,11 @@ const SPIN = 2.5;
 const OPEN_AT = CLOSED + 0.95;
 const OPEN_FOR = 1.6;
 const SCREEN_ON = OPEN_AT + OPEN_FOR - 0.35;
+/** Where the timeline rests when taken apart, and the first moment everything is finished */
+const APART = HOLD - 0.05;
+const FINISHED = Math.max(SCREEN_ON + 0.5, OPEN_AT + OPEN_FOR);
+/** Taking it apart runs the same timeline backwards, a little quicker */
+const REWIND = 1.35;
 
 const clamp01 = (v: number) => Math.max(0, Math.min(1, v));
 const mix = (a: number, b: number, k: number) => a + (b - a) * k;
@@ -254,6 +259,18 @@ const SPECS: Record<string, string> = {
   "Aluminum base": "14.2 in, 1.6 kg",
 };
 
+/** Breaks a label into short lines, for screens without room for long ones */
+const wrap = (text: string, max: number) =>
+  text.split(", ").flatMap((piece) => {
+    const lines: string[] = [];
+    piece.split(" ").forEach((word) => {
+      const last = lines.length - 1;
+      if (last >= 0 && `${lines[last]} ${word}`.length <= max) lines[last] += ` ${word}`;
+      else lines.push(word);
+    });
+    return lines;
+  });
+
 const PITCH = 0.2041;
 const ROW = 0.2;
 const KEY_ROWS: [string, number][][] = [
@@ -284,17 +301,22 @@ interface Part {
   line?: SVGPolylineElement;
   dot?: SVGCircleElement;
   text?: SVGTextElement;
-  spec?: SVGTextElement;
+  /** How many lines the label takes up */
+  lines: number;
 }
 
 export interface LaptopScene {
   start: () => void;
+  /** Takes the laptop apart, or puts it back together. Returns whether it is now coming apart. */
+  toggle: () => boolean;
+  /** Whether a point in the window is on the laptop, or on one of its floating layers */
+  hits: (clientX: number, clientY: number) => boolean;
   setFinish: (finish: LaptopFinish) => void;
   setVisible: (visible: boolean) => void;
   dispose: () => void;
 }
 
-export function createLaptopScene(canvas: HTMLCanvasElement, labels: SVGSVGElement, still: boolean, textTop: () => number): LaptopScene {
+export function createLaptopScene(canvas: HTMLCanvasElement, labels: SVGSVGElement, still: boolean, textEdges: () => { top: number; right: number }): LaptopScene {
   const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true, powerPreference: "high-performance" });
   renderer.setPixelRatio(Math.min(window.devicePixelRatio, 1.75));
   renderer.toneMapping = THREE.ACESFilmicToneMapping;
@@ -405,7 +427,7 @@ export function createLaptopScene(canvas: HTMLCanvasElement, labels: SVGSVGEleme
   const part = (label: string, order: number, z: number, spread: number, right: boolean, parent: THREE.Object3D = flat) => {
     const group = new THREE.Group();
     parent.add(group);
-    parts.push({ group, label, z, spread, order, right });
+    parts.push({ group, label, z, spread, order, right, lines: 0 });
     return group;
   };
   // The lid turns around the hinge; its content is offset back so it lines up with the base
@@ -636,6 +658,21 @@ export function createLaptopScene(canvas: HTMLCanvasElement, labels: SVGSVGEleme
   const shade = new THREE.MeshBasicMaterial({ map: keep(shadowTexture()), transparent: true, opacity: 0, depthWrite: false });
   at(flat, new THREE.Mesh(new THREE.PlaneGeometry(W * 1.35, D * 1.5), shade), 0, -0.05, -0.2);
 
+  // Simple boxes stand in for the layers when checking for clicks, a little larger so they are easy to hit
+  const targetBox = new THREE.BoxGeometry(W + 0.12, D + 0.12, 0.4);
+  const targets = parts.map((p) => {
+    const box = new THREE.Mesh(targetBox);
+    box.visible = false;
+    p.group.add(box);
+    return box;
+  });
+  // One more box around the whole stack, so the gaps between floating layers count too
+  const stackTarget = new THREE.Mesh(new THREE.BoxGeometry(W + 0.12, D + 0.12, 1));
+  stackTarget.visible = false;
+  flat.add(stackTarget);
+  targets.push(stackTarget);
+  const raycaster = new THREE.Raycaster();
+
   const INSIDE = new Set([1, 2, 3]);
   const END = SCREEN_ON + 2;
 
@@ -653,19 +690,40 @@ export function createLaptopScene(canvas: HTMLCanvasElement, labels: SVGSVGEleme
     p.text = document.createElementNS(ns, "text");
     p.text.setAttribute("fill", "currentColor");
     p.text.setAttribute("text-anchor", p.right ? "start" : "end");
-    p.text.textContent = p.label;
-    p.spec = document.createElementNS(ns, "text");
-    p.spec.setAttribute("fill", "currentColor");
-    p.spec.setAttribute("fill-opacity", "0.6");
-    p.spec.setAttribute("font-size", "10");
-    p.spec.setAttribute("text-anchor", p.right ? "start" : "end");
-    p.spec.textContent = SPECS[p.label] ?? "";
-    labels.append(p.line, p.dot, p.text, p.spec);
+    labels.append(p.line, p.dot, p.text);
   });
 
+  /** Fills in every label at a text size, and returns the widest on each side */
+  const writeLabels = (size: number, short: boolean, details = true) => {
+    const widest = { left: 0, right: 0 };
+    parts.forEach((p) => {
+      if (!p.text) return;
+      const spec = SPECS[p.label] ?? "";
+      const names = short ? wrap(p.label, 10) : [p.label];
+      const specs = !details ? [] : short ? wrap(spec, 10) : [spec];
+      p.lines = names.length + specs.length;
+      p.text.setAttribute("font-size", String(size));
+      p.text.replaceChildren(...[...names, ...specs].map((words, i) => {
+        const line = document.createElementNS(ns, "tspan");
+        line.textContent = words;
+        if (i) line.setAttribute("dy", "1.25em");
+        if (i < names.length) line.setAttribute("font-weight", "700");
+        else line.setAttribute("fill-opacity", "0.7");
+        return line;
+      }));
+      p.text.querySelectorAll("tspan").forEach((line) => line.setAttribute("x", "0"));
+      const side = p.right ? "right" : "left";
+      widest[side] = Math.max(widest[side], p.text.getBBox().width);
+    });
+    return widest;
+  };
+
   // --- Layout: beside the name on wide screens, above it on phones ---
-  const view = { w: 0, h: 0, W: 1, H: 1, wide: true, x: 0, y: 0, apart: 1, closed: 1, open: 1 };
+  const view = { w: 0, h: 0, W: 1, H: 1, wide: true, x: 0, y: 0, apart: 1, closed: 1, open: 1, apartX: 0, size: 11, gap: 44, top: 0, bottom: 0 };
   const DISTANCE = 14;
+  /** How wide the floating layers look, in model units */
+  const STACK_WIDTH = 4.1;
+  const labelHeight = (p: Part) => p.lines * view.size * 1.25 + 6;
   const layout = () => {
     const w = canvas.clientWidth;
     const h = canvas.clientHeight;
@@ -677,6 +735,7 @@ export function createLaptopScene(canvas: HTMLCanvasElement, labels: SVGSVGEleme
     camera.updateProjectionMatrix();
     view.H = 2 * DISTANCE * Math.tan((camera.fov * Math.PI) / 360);
     view.W = view.H * camera.aspect;
+    const text = textEdges();
     let room = view.H * 0.8;
     let width = view.W * (w >= 1280 ? 0.5 : 0.44);
     if (view.wide) {
@@ -685,20 +744,40 @@ export function createLaptopScene(canvas: HTMLCanvasElement, labels: SVGSVGEleme
     } else {
       // The text sits at the bottom here, so fit the laptop between the navbar and the text
       const navbar = 92;
-      const space = Math.max(140, textTop() - navbar - 12);
+      const space = Math.max(140, text.top - navbar - 12);
       room = (space / h) * view.H;
       width = view.W * 0.8;
       view.x = 0;
       view.y = view.H / 2 - ((navbar + space / 2) / h) * view.H;
     }
     // Rough outer size of each pose, in model units
-    view.apart = Math.min(0.74, room / 8, width / 4.5);
     view.closed = Math.min(0.95, room / 3, width / 4.5);
     view.open = Math.min(1.3, room / 3.3, width / 3.9);
+
+    // Taken apart, it leaves room for the labels on both sides, clear of the name and the screen's edge
+    const short = w < 640 || (view.wide && w < 1280);
+    view.size = short ? 10 : w < 1440 ? 12 : 13;
+    view.gap = short ? 14 : 40;
+    view.top = 84;
+    view.bottom = view.wide ? h - 16 : text.top - 10;
+    let widest = writeLabels(view.size, short);
+    // On a very short screen there is only room for the names
+    const tallest = Math.max(...[true, false].map((side) =>
+      parts.reduce((sum, p) => sum + (p.right === side ? labelHeight(p) : 0), 0)));
+    if (tallest > view.bottom - view.top) widest = writeLabels(view.size, short, false);
+    const unit = view.W / w;
+    const from = ((view.wide ? text.right + 20 : 10) + widest.left + view.gap + 6) * unit - view.W / 2;
+    const to = (w - 10 - widest.right - view.gap - 6) * unit - view.W / 2;
+    view.apart = Math.min(0.74, room / 8, Math.max(1, to - from) / STACK_WIDTH);
+    const half = (view.apart * STACK_WIDTH) / 2;
+    view.apartX = to - from < half * 2 ? (from + to) / 2 : Math.min(to - half, Math.max(from + half, view.x));
   };
 
   // --- Drawing ---
+  // `time` is the position on the timeline, which can run backwards. `idle` only ever moves forward.
   let time = still ? END : 0;
+  let idle = 0;
+  let rewinding = false;
   let started = still;
   let visible = true;
   let frame = 0;
@@ -718,18 +797,35 @@ export function createLaptopScene(canvas: HTMLCanvasElement, labels: SVGSVGEleme
       p.group.localToWorld(point.set(p.right ? W / 2 - 0.1 : -W / 2 + 0.1, p.right ? 0.2 : -0.2, 0)).project(camera);
       return { p, x: ((point.x + 1) / 2) * view.w, y: ((1 - point.y) / 2) * view.h };
     });
-    const right = Math.max(...spots.filter(({ p }) => p.right).map(({ x }) => x)) + 44;
-    const left = Math.min(...spots.filter(({ p }) => !p.right).map(({ x }) => x)) - 44;
-    spots.forEach(({ p, x, y }) => {
-      const edge = p.right ? right : left;
-      const ty = y - 16;
-      [p.text, p.spec].forEach((line, i) => {
-        line?.setAttribute("x", String(edge + (p.right ? 6 : -6)));
-        line?.setAttribute("y", String(ty + 1 + i * 14));
+    // The outline of the stack, so no label touches a layer
+    const corners = [parts[0], parts[4], parts[7]].flatMap((p) =>
+      [[1, 1], [1, -1], [-1, 1], [-1, -1]].map(([sx, sy]) => {
+        p.group.localToWorld(point.set((sx * W) / 2, (sy * D) / 2, 0)).project(camera);
+        return ((point.x + 1) / 2) * view.w;
+      }));
+    [true, false].forEach((onRight) => {
+      const side = spots.filter(({ p }) => p.right === onRight).sort((a, b) => a.y - b.y);
+      const outward = onRight ? 1 : -1;
+      const furthest = onRight ? Math.max : Math.min;
+      const edge = furthest(furthest(...side.map(({ x }) => x)) + outward * view.gap, furthest(...corners) + outward * 2);
+
+      // Beside its layer, but never on top of another label, the navbar or the text below
+      const tops = side.map(({ y }) => y - view.gap * 0.36);
+      const tall = side.map(({ p }) => labelHeight(p));
+      tops.forEach((_, i) => {
+        tops[i] = Math.max(tops[i], i ? tops[i - 1] + tall[i - 1] : view.top);
       });
-      p.line?.setAttribute("points", `${edge},${ty} ${edge + (p.right ? -16 : 16)},${ty} ${x},${y}`);
-      p.dot?.setAttribute("cx", String(x));
-      p.dot?.setAttribute("cy", String(y));
+      for (let i = tops.length - 1; i >= 0; i--) {
+        tops[i] = Math.min(tops[i], (i < tops.length - 1 ? tops[i + 1] : view.bottom) - tall[i]);
+      }
+
+      side.forEach(({ p, x, y }, i) => {
+        const ty = tops[i];
+        p.text?.setAttribute("transform", `translate(${edge + outward * 6} ${ty + view.size * 0.36})`);
+        p.line?.setAttribute("points", `${edge},${ty} ${edge - outward * view.gap * 0.36},${ty} ${x},${y}`);
+        p.dot?.setAttribute("cx", String(x));
+        p.dot?.setAttribute("cy", String(y));
+      });
     });
   };
 
@@ -746,14 +842,14 @@ export function createLaptopScene(canvas: HTMLCanvasElement, labels: SVGSVGEleme
     tilt.y += (target.y - tilt.y) * 0.06;
 
     root.rotation.set(
-      mix(mix(0.42, 0.72, shut), 0.2, spin) + flip * 0.42 + tilt.y * mix(0.5, 1, spin) + Math.sin(time * 0.9) * 0.012 * sway,
-      mix(-0.62, Math.PI * 2 - 0.32, spin) + tilt.x * mix(0.4, 1, spin) + Math.sin(time * 0.6) * 0.05 * spin * sway,
+      mix(mix(0.42, 0.72, shut), 0.2, spin) + flip * 0.42 + tilt.y * mix(0.5, 1, spin) + Math.sin(idle * 0.9) * 0.012 * sway,
+      mix(-0.62, Math.PI * 2 - 0.32, spin) + tilt.x * mix(0.4, 1, spin) + Math.sin(idle * 0.6) * 0.05 * spin * sway,
       flip * -0.3,
     );
     const size = mix(mix(view.apart, view.closed, shut), view.open, spin);
     root.scale.setScalar(size);
     // Once open, the lid stands tall, so the base moves down to keep it centred
-    root.position.set(view.x, view.y - lift * 1.02 * size + Math.sin(time * 1.1) * 0.025 * sway, 0);
+    root.position.set(mix(view.apartX, view.x, shut), view.y - lift * 1.02 * size + Math.sin(idle * 1.1) * 0.025 * sway, 0);
     hinge.rotation.x = -LID_OPEN * lift;
     // The layers face the overhead light, so dim it until the laptop turns to the viewer
     scene.environmentIntensity = mix(0.56, 1, spin);
@@ -763,27 +859,33 @@ export function createLaptopScene(canvas: HTMLCanvasElement, labels: SVGSVGEleme
     const together = time >= CLOSED;
     parts.forEach((p, i) => {
       const e = easeInOut(clamp01((time - HOLD - p.order * STAGGER) / SLIDE));
-      p.group.position.set(0, 0, p.z + p.spread * (1 - e) * mix(1.5, 1, arrive) + Math.sin(time * 1.2 + i) * 0.03 * (1 - e));
-      p.group.rotation.z = Math.sin(time * 0.8 + i * 1.3) * 0.01 * (1 - e);
+      p.group.position.set(0, 0, p.z + p.spread * (1 - e) * mix(1.5, 1, arrive) + Math.sin(idle * 1.2 + i) * 0.03 * (1 - e));
+      p.group.rotation.z = Math.sin(idle * 0.8 + i * 1.3) * 0.01 * (1 - e);
       // Once closed, skip what the case hides
       p.group.visible = !together || !INSIDE.has(i);
     });
-    fans.forEach((f, i) => (f.rotation.z = time * (i ? -9 : 9)));
+    const heights = parts.map((p) => p.group.position.z);
+    const lowest = Math.min(...heights);
+    const highest = Math.max(...heights);
+    stackTarget.position.z = (lowest + highest) / 2;
+    stackTarget.scale.z = highest - lowest + 0.1;
+    fans.forEach((f, i) => (f.rotation.z = idle * (i ? -9 : 9)));
 
     // While apart, light runs through the board and the backlight grid
     const alive = (1 - shut) * arrive;
-    if (traces) traces.emissiveIntensity = alive * (1.5 + Math.sin(time * 3.4) * 0.7);
-    leds.emissiveIntensity = alive * (0.9 + Math.sin(time * 2.1 + 1) * 0.25);
+    if (traces) traces.emissiveIntensity = alive * (1.5 + Math.sin(idle * 3.4) * 0.7);
+    leds.emissiveIntensity = alive * (0.9 + Math.sin(idle * 2.1 + 1) * 0.25);
     shade.opacity = 0.7 * lift;
 
-    const on = still ? 1 : clamp01((time - SCREEN_ON) / 0.5);
+    const on = still ? Number(!rewinding) : clamp01((time - SCREEN_ON) / 0.5);
     screen.color.setScalar(on);
     screenLight.intensity = on * 2.2;
     backlight.color.set("#8fdcff").multiplyScalar(on * 0.2);
     // One redraw for each of its drawings, so they all stay up equally long
     const clock = (time - SCREEN_ON) * AGENT_FPS + agentClock.phase;
     const tick = Math.max(0, Math.floor(clock));
-    if (pen && on > 0 && (still || tick !== agentClock.tick)) {
+    // While the lid closes, the last picture stays as the screen fades. Opening again starts it from the hello.
+    if (pen && on > 0 && !rewinding && (still || tick !== agentClock.tick)) {
       agentClock.tick = tick;
       // Nudge the clock so refreshes land midway between ticks, never right on the edge of one
       agentClock.phase += (agentClock.step / 2 - (clock - tick)) * 0.15;
@@ -801,14 +903,16 @@ export function createLaptopScene(canvas: HTMLCanvasElement, labels: SVGSVGEleme
     }
 
     root.updateMatrixWorld();
-    drawLabels(view.w >= 1280 && !still ? clamp01((time - 0.8) / 0.5) * (1 - clamp01((time - HOLD) / 0.4)) : 0);
+    drawLabels(clamp01((time - 0.8) / 0.5) * (1 - clamp01((time - HOLD) / 0.4)));
     renderer.render(scene, camera);
   };
 
   const loop = (now: number) => {
     frame = 0;
     const passed = Math.min(0.05, (now - last) / 1000 || 0);
-    if (started) time += passed;
+    idle += passed;
+    if (rewinding) time = Math.max(APART, time - passed * REWIND);
+    else if (started) time += passed;
     agentClock.step += (Math.min(1, passed * AGENT_FPS) - agentClock.step) * 0.1;
     last = now;
     draw();
@@ -837,6 +941,21 @@ export function createLaptopScene(canvas: HTMLCanvasElement, labels: SVGSVGEleme
   return {
     start() {
       started = true;
+    },
+    toggle() {
+      rewinding = !rewinding;
+      if (still) {
+        // No motion: switch straight between the two states
+        time = rewinding ? APART : END;
+        draw();
+      } else if (rewinding) time = Math.min(time, FINISHED);
+      return rewinding;
+    },
+    hits(clientX, clientY) {
+      const bounds = canvas.getBoundingClientRect();
+      if (!started || !bounds.width || !bounds.height) return false;
+      raycaster.setFromCamera(new THREE.Vector2(((clientX - bounds.left) / bounds.width) * 2 - 1, 1 - ((clientY - bounds.top) / bounds.height) * 2), camera);
+      return raycaster.intersectObjects(targets, false).length > 0;
     },
     setFinish(finish) {
       aluminium.color.set(FINISHES[finish]);
