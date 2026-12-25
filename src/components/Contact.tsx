@@ -3,7 +3,7 @@
 import { Check, Loader2 } from "lucide-react";
 import Image from "next/image";
 import { useState, useRef, useEffect } from "react";
-import { sendEmail } from "@/actions/send-email";
+import { sendContactMessage } from "@/utils/sendContactMessage";
 import { playPowerUp, playKeyClick, prewarmAudio } from "@/utils/audio";
 import EmailCopy from "@/components/EmailCopy";
 import SocialIcon from "@/components/SocialIcon";
@@ -205,9 +205,9 @@ export default function Contact({ dict, empty }: { dict: Dictionary["contact"]; 
 
     setStatus("loading");
 
-    const result = await sendEmail(formData);
+    const sent = await sendContactMessage(formData, dict);
 
-    if (result?.error) {
+    if (!sent) {
       setStatus("error");
       isSubmitting.current = false; // Unlock the gate so they can try sending again
       setIsFlying(false); // Reset flying state
@@ -282,6 +282,9 @@ export default function Contact({ dict, empty }: { dict: Dictionary["contact"]; 
               </div>
             ) : (
               <>
+                {/* Spam trap: people never see it, bots tick it */}
+                <input type="checkbox" name="botcheck" className="hidden" tabIndex={-1} autoComplete="off" aria-hidden="true" />
+
                 <div className="flex flex-col gap-1.5 relative z-20 pb-5 md:pb-6">
                   <label htmlFor="name" className="text-lg md:text-xl font-black uppercase tracking-wide flex items-center select-none">
                     {dict.nameLabel}

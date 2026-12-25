@@ -289,6 +289,10 @@
     "errMessage": "MESSAGE MUST BE AT LEAST 13 CHARACTERS.",
     "errSend": "FAILED TO SEND. PLEASE TRY AGAIN.",
     "success": "Message Received. I'll be in touch.",
+    "web3formsKey": "8c0b2930-93e1-48ef-8f8a-a72a461f0dc3",
+    "emailFromName": "Portfolio Contact",
+    "emailSubject": "New Message from {name} via Portfolio",
+    "anonymous": "Anonymous",
     "newTab": " (opens in a new tab)",
     "email": "vishwasahay19@gmail.com",
     "social": [
@@ -591,17 +595,6 @@
   "readerMode": {
     "exit": "✕ Exit",
     "exitLabel": "Exit text-only mode"
-  },
-  "email": {
-    "fromName": "Portfolio Contact",
-    "anonymous": "Anonymous",
-    "subject": "New Message from {name} via Portfolio",
-    "heading": "Portfolio Contact Form",
-    "details": "Contact Details",
-    "senderName": "Sender Name",
-    "senderEmail": "Sender Email",
-    "message": "Message",
-    "sentFrom": "Sent from"
   },
   "error": {
     "system": "SYSTEM",
