@@ -405,8 +405,8 @@ html.invert-theme img {
   filter: invert(1) hue-rotate(180deg);
 }
 
-/* Same for the hero laptop, so its finish stays true */
-html.invert-theme .hero-laptop {
+/* Same for the hero crystal, so its light stays true */
+html.invert-theme .hero-crystal {
   filter: invert(1) hue-rotate(180deg);
 }
 

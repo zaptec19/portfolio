@@ -2,7 +2,7 @@
 
 import SplitText from "@/components/animata/text/split-text";
 import GlitchText from "@/components/GlitchText";
-import HeroLaptop3D from "@/components/HeroLaptop3D";
+import HeroCrystal3D from "@/components/HeroCrystal3D";
 import LocationMapTooltip from "@/components/LocationMapTooltip";
 import type { Dictionary } from "@/dictionaries";
 import { useNeumorphicTheme } from "@/hooks/useNeumorphicTheme";
@@ -43,8 +43,8 @@ export default function Hero({ dict }: { dict: Dictionary["hero"] }) {
     // Added 'relative' to contain the absolute background
     <section id="hero" className="relative min-h-[100svh] flex flex-col justify-end lg:justify-center items-start px-6 md:px-12 lg:px-24 border-b-8 border-black pt-24 md:pt-28 pb-12 md:pb-16 lg:pb-11 overflow-hidden bg-black">
 
-      {/* --- 3D LAPTOP THAT ASSEMBLES ITSELF, OPENS AND WAVES --- */}
-      <HeroLaptop3D />
+      {/* --- THE LOGO AS A CRYSTAL BIRD --- */}
+      <HeroCrystal3D />
 
       {/* Added 'relative z-10' so the content sits above the 3D grid */}
       <div data-hero-text className="relative z-10 w-full max-w-[75rem] mx-auto">
