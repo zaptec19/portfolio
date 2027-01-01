@@ -104,6 +104,59 @@
         ]
       },
       {
+        "id": "cartridge",
+        "title": "Cartridge",
+        "role": "Interactive 3D Web Experience",
+        "subtitle": "Personal Project",
+        "dates": "2027",
+        "summary": "A 3D handheld console that plays websites. Turn the dial to pick a cartridge, or scroll to dive into its 1-bit screen, where each project appears as a panel of dots that turns to full colour when you hover over it. You can also take the whole device apart.",
+        "description": "Cartridge is a 3D handheld console that runs in the browser and plays websites. Six cartridges are loaded, one for each place to find my work, and picking one opens it.\n- Modelled the whole device in code, from the dial and keys to the circuit board and battery\n- Press Dismantle to pull it apart into labelled parts, then put it back together\n- Scroll to dive into the 184 × 160 screen and browse the projects, drawn in 1-bit dots\n- Turn the dial, press the keys, drag to spin the device, or use a keyboard\n- Built with Three.js and custom shaders, in a single HTML file",
+        "tech": [
+          "Three.js",
+          "3D Design",
+          "Interaction Design"
+        ],
+        "stats": [
+          {
+            "label": "Function",
+            "value": "Design & Build"
+          },
+          {
+            "label": "Focus",
+            "value": "Interactive 3D"
+          },
+          {
+            "label": "Status",
+            "value": "Live"
+          }
+        ],
+        "github": "https://github.com/zaptec19/cartridge",
+        "live": "https://cartridge-reader.vercel.app/",
+        "demo": "",
+        "images": [
+          {
+            "src": "/images/projects/cartridge/home.webp",
+            "alt": "Cartridge home page, with a grey 3D handheld console listing six cartridges on its screen beside the words “Plays websites”"
+          },
+          {
+            "src": "/images/projects/cartridge/dismantled.webp",
+            "alt": "The Cartridge handheld taken apart in mid-air, with its screws, keys, dial, screen, circuit board and battery labelled"
+          },
+          {
+            "src": "/images/projects/cartridge/colour-panel.webp",
+            "alt": "The Abyss Inc. panel in full colour on Cartridge’s green dot-matrix screen, beside the EV dashboard in 1-bit dots"
+          },
+          {
+            "src": "/images/projects/cartridge/one-bit-panels.webp",
+            "alt": "Refugee Finder and Abyss Inc. drawn in 1-bit dots as curved panels on Cartridge’s green screen"
+          },
+          {
+            "src": "/images/projects/cartridge/side-view.webp",
+            "alt": "The Cartridge handheld turned on its side, showing its dial, vents and carrying handle"
+          }
+        ]
+      },
+      {
         "id": "abyss-inc",
         "title": "Abyss Inc.",
         "role": "3D Environmental Strategy Game",
@@ -301,15 +354,6 @@
             "alt": "Concept illustration titled “Building self-reliance”, showing early learning, skills training and care for nature"
           }
         ]
-      },
-      {
-        "id": "slot-6",
-        "title": "",
-        "description": "",
-        "tech": [],
-        "github": "",
-        "demo": "",
-        "images": []
       },
       {
         "id": "slot-7",
@@ -737,6 +781,11 @@
         "description": "Information & Data Visualization Project"
       },
       {
+        "image": "/images/carousel/cartridge-home.webp",
+        "title": "Cartridge",
+        "description": "Interactive 3D Web Experience"
+      },
+      {
         "image": "/images/carousel/mahindra-chat-interface.webp",
         "title": "Data Analytics & GenAI Platform",
         "description": "Product Design & AI Intern"
@@ -760,6 +809,11 @@
         "image": "/images/carousel/refugee-finder-over-time.webp",
         "title": "Refugee Finder",
         "description": "Information & Data Visualization Project"
+      },
+      {
+        "image": "/images/carousel/cartridge-dismantled.webp",
+        "title": "Cartridge",
+        "description": "Interactive 3D Web Experience"
       },
       {
         "image": "/images/carousel/mahindra-knowledge-base.webp",
