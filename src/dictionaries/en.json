@@ -416,6 +416,12 @@
         "name": "LinkedIn",
         "label": "linkedin.com/in/vishwasahay",
         "href": "https://linkedin.com/in/vishwasahay"
+      },
+      {
+        "id": "x",
+        "name": "X",
+        "label": "x.com/zaptec19",
+        "href": "https://x.com/zaptec19"
       }
     ],
     "directEmail": "Direct Email:",
